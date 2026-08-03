@@ -1,0 +1,19 @@
+{
+  "name": "pm-interview-review",
+  "version": "1.0.0",
+  "description": "Evidence-based PM interview review and interviewer-question mining.",
+  "author": {
+    "name": "WHITEOONE"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PM Interview Review",
+    "shortDescription": "Review PM interviews using courseware and transcripts.",
+    "longDescription": "Match cohort courseware, review candidate answers, and mine interviewer question chains for educator review.",
+    "developerName": "WHITEOONE",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Review a PM interview from a cohort, its courseware, and a transcript."
+  }
+}
+

@@ -1,0 +1,15 @@
+# Do not publish private teaching material or student data.
+courseware/
+cases/
+interviewer_bank/
+outputs/
+work/
+*.docx
+*.mp3
+*.m4a
+*.wav
+*.txt
+__pycache__/
+*.pyc
+!.gitignore
+
