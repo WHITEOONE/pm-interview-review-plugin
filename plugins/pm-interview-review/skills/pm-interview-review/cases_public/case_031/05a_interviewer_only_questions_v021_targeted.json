@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_031",
+  "source": "interviewer_only_projection",
+  "targeted_question_ids": ["Q004", "Q008"],
+  "questions": [
+    {
+      "question_id": "Q004",
+      "question_evidence_ids": ["T00040"],
+      "interviewer_question": "在提升 CTR 时可能有很多种解决方案，最后是怎么定下用店铺卡和直播间入口的？",
+      "necessary_interviewer_context": "面试官已知项目目标是改善寻址词搜索结果页的承接体验。"
+    },
+    {
+      "question_id": "Q008",
+      "question_evidence_ids": ["T00050", "T00052", "T00054"],
+      "interviewer_question": "高频使用小红书搜索功能的用户有哪些类型？除寻址效率不高以外，他们在使用搜索时还有什么别的需求或痛点？",
+      "necessary_interviewer_context": "面试官要求候选人基于电商搜索用户和当前项目场景继续发散。"
+    }
+  ]
+}

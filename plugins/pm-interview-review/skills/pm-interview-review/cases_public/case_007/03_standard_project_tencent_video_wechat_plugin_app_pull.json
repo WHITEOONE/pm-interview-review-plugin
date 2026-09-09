@@ -1,0 +1,113 @@
+{
+  "project_id": "tencent_video_wechat_plugin_app_pull",
+  "project_name": "微信插件拉起腾讯视频App策略",
+  "business_background": [
+    {
+      "fact": "腾讯视频商业化团队核心指标为广告收入，收入可拆为DAU×人均PV×AdLoad×eCPM÷1000。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00017", "47C-TENCENT-PLUGIN-C00018-R002", "47C-TENCENT-PLUGIN-C00018-R003", "47C-TENCENT-PLUGIN-C00018-R004", "47C-TENCENT-PLUGIN-C00018-R007"],
+      "confidence": "high"
+    },
+    {
+      "fact": "站内信息流广告约有40万元/日目标缺口；拆解后确认DAU持续下滑是重要输入，2026Q1同比下降13%。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00033", "47C-TENCENT-PLUGIN-C00034"],
+      "confidence": "high"
+    },
+    {
+      "fact": "微信中的腾讯新闻插件是2000万以上的站外流量入口，在护盘计划中被分配约70万/推的拉端任务。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00027", "47C-TENCENT-PLUGIN-C00028", "47C-TENCENT-PLUGIN-C00029", "47C-TENCENT-PLUGIN-C00035"],
+      "confidence": "high"
+    }
+  ],
+  "business_goals": [
+    {
+      "fact": "项目核心任务是在满足拉端UV的基础上探索插件与拉端后首日站内双边总收入最大化。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00025", "47C-TENCENT-PLUGIN-C00037"],
+      "confidence": "high"
+    },
+    {
+      "fact": "项目北极星为插件收入加插件首启站内收入，整体目标不低于10%；站内广告流水目标不低于30%。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00039"],
+      "confidence": "high"
+    }
+  ],
+  "input_output": {
+    "input": "用户商业价值层、插件流水、拉端与端内消费行为、端内广告流水。",
+    "output": "拉端人群、跳端链路、自动下刷策略和内容结构治理方案。",
+    "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00043", "47C-TENCENT-PLUGIN-C00050", "47C-TENCENT-PLUGIN-C00063", "47C-TENCENT-PLUGIN-C00076", "47C-TENCENT-PLUGIN-C00077"]
+  },
+  "full_business_flow": [
+    {
+      "step": "腾讯新闻以插件式推送存在于微信会话列表，用户进入后消费竖版视频。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00027", "47C-TENCENT-PLUGIN-C00028", "47C-TENCENT-PLUGIN-C00029", "47C-TENCENT-PLUGIN-C00030", "47C-TENCENT-PLUGIN-C00031"]
+    },
+    {
+      "step": "产品搭建从插件拉起腾讯视频App的链路，并按商业价值后40%、50%、60%做梯度实验。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00025", "47C-TENCENT-PLUGIN-C00043", "47C-TENCENT-PLUGIN-C00050", "47C-TENCENT-PLUGIN-C00055"]
+    },
+    {
+      "step": "选择后60%推全，在守住插件单推288万收入目标的同时完成拉端任务。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00049", "47C-TENCENT-PLUGIN-C00050", "47C-TENCENT-PLUGIN-C00055"]
+    },
+    {
+      "step": "发现拉端后人均收入约0.06元且VV仅7至8，先用自动下刷替代完播重播，再治理短剧强插和长视频推荐。",
+      "course_evidence_ids": ["47C-TENCENT-PLUGIN-C00063", "47C-TENCENT-PLUGIN-C00064", "47C-TENCENT-PLUGIN-C00066", "47C-TENCENT-PLUGIN-C00067", "47C-TENCENT-PLUGIN-C00076", "47C-TENCENT-PLUGIN-C00077"]
+    }
+  ],
+  "human_participation": "产品负责目标拆解、规则和实验设计、数据诊断、PRD与跨团队推进；算法、数据科学和工程团队完成画像、模型和功能实现。",
+  "implemented_in_v1": [
+    "商业价值后60%人群拉端",
+    "插件用户识别和跳端实验",
+    "App竖版信息流完播后自动播放下一条",
+    "短剧强插治理和推荐策略限制"
+  ],
+  "not_implemented_in_v1": [
+    "微信ID与腾讯视频ID未打通，不能完整承接插件历史兴趣。",
+    "项目没有分析或解决腾讯视频整体DAU下降根因，只是护盘计划中的一个增量拉端方案。"
+  ],
+  "ownership_boundaries": [
+    {
+      "role": "候选人/产品实习生",
+      "boundary": "可表述真实参与的需求落地、PRD、实验跟进和跨团队推进；不能把团队方案、数据科学画像或推荐模型包装成个人独立完成。",
+      "evidence_ids": ["47C-TENCENT-PLUGIN-C00045-R002", "47C-TENCENT-PLUGIN-C00045-R004", "47C-TENCENT-PLUGIN-C00045-R005", "47C-TENCENT-PLUGIN-C00060-R002", "47C-TENCENT-PLUGIN-C00060-R003", "47C-TENCENT-PLUGIN-C00060-R004", "47C-TENCENT-PLUGIN-C00073-R002", "47C-TENCENT-PLUGIN-C00073-R003", "47C-TENCENT-PLUGIN-C00073-R004", "47C-TENCENT-PLUGIN-C00073-R005"]
+    },
+    {
+      "role": "数据科学、算法与工程团队",
+      "boundary": "数据科学家手动拉取用户价值分层；前端和服务端完成跳端及实验；推荐算法团队负责模型能力。",
+      "evidence_ids": ["47C-TENCENT-PLUGIN-C00045-R002", "47C-TENCENT-PLUGIN-C00045-R004", "47C-TENCENT-PLUGIN-C00045-R005", "47C-TENCENT-PLUGIN-C00051", "47C-TENCENT-PLUGIN-C00073-R003"]
+    }
+  ],
+  "team_metric_ownership": {
+    "commercialization_team_goal": "广告收入及插件与首启站内双边总收入。",
+    "observed_input_metric": "DAU是广告收入公式输入项，商业化团队需要判断其对收入缺口的影响。",
+    "ownership_boundary": "根据历史老师纠正规则，商业化产品团队不对腾讯视频整体DAU负责，也不承担大盘DAU下降根因分析。",
+    "controllable_lever": "利用微信插件站外流量增加拉端，并优化拉端人群和首日变现。",
+    "answer_boundary": "40万元/日是团队收入缺口背景，不等于插件项目必须单独补齐40万元；项目应按拉端任务、双端总收入和站内广告流水目标独立验收。"
+  },
+  "metrics": {
+    "team_formula": "广告收入=DAU×人均PV×AdLoad×eCPM÷1000。",
+    "project_north_star": "插件收入+插件首启站内收入，整体目标≥+10%；站内广告流水目标≥+30%。",
+    "revenue_accounting": "插件收入=插件流水×0.35；项目广告考核收入=插件流水×0.35+腾讯视频流水×1。",
+    "segment_experiment": "插件单推收入目标288万；测试后40%、50%、60%，后60%兼顾插件收入和拉端OKR。",
+    "pull_task": "约70万/推拉端任务；课件未明确最终实际拉端UV超过100万。",
+    "post_pull_diagnosis": "拉端后人均收入约0.06元，不足预期50%；插件VV约17，App端仅7至8。",
+    "auto_scroll_experiment": "不重播/自动下刷相对重播：总收入+13.55%，广告总收入+14.43%。",
+    "content_governance": "人均VV 11.32→11.624，绝对+0.304、相对+2.6886%；人均广告收入0.056→0.0572元，绝对+0.0012元、相对+2.1907%。"
+  },
+  "experiment_stage_boundary": "后60%拉端、自动下刷和内容治理是三个独立阶段；不能把不同阶段的拉端UV、ARPU、VV和收入结果放在同一公式中直接相乘。",
+  "ambiguities": [
+    "课件未记录最终实际拉端UV超过100万，不能据此判定候选人该数字为错，但需要本人回看原始看板。",
+    "课件未记录候选人现场提到的110万、121万、130多万、320多万、4.7万和6万等绝对收入数据。",
+    "课件没有给出短视频流固定隔几条插一次广告的规则，也没有证明AdLoad一定固定或一定完全个性化。",
+    "自动下刷阶段的收入数字来自已核查的课件结果图；正文只标记了结果所在位置。"
+  ],
+  "not_covered": [
+    "拉起率完整漏斗各环节绝对UV。",
+    "最终DAU绝对增量。",
+    "短视频广告插入频率和AdLoad模型规则。",
+    "候选人独立提出了哪些关键策略。"
+  ],
+  "source_document_ids": [
+    "[local source redacted]"
+  ],
+  "source_sha256": "6bd3a8fb0640b486798c20a37d3026a0ebf5adca3bdd5c25544ef3abbd76e937"
+}

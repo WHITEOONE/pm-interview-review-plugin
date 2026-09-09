@@ -26,7 +26,23 @@ REQUIRED_CHAIN_FIELDS = {
     "bank_status",
     "teacher_review_required",
 }
+REQUIRED_CHAIN_FIELDS_V11 = REQUIRED_CHAIN_FIELDS | {
+    "question_package_ids",
+    "discussion_anchor",
+    "question_nodes",
+}
 VALID_GENERICITY = {"generalizable", "direction_specific", "company_specific", "uncertain"}
+REQUIRED_NODE_FIELDS = {
+    "node_id",
+    "question_id",
+    "question_package_id",
+    "literal_question",
+    "direct_task_ids",
+    "interviewer_move",
+    "context_evidence_ids",
+    "interviewer_intent",
+    "intent_confidence",
+}
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -41,7 +57,8 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
     missing = REQUIRED_TOP_LEVEL - data.keys()
     if missing:
         raise ValueError(f"question-chain artifact missing top-level fields: {sorted(missing)}")
-    if data["schema_version"] != "1.0":
+    schema_version = data["schema_version"]
+    if schema_version not in {"1.0", "1.1"}:
         raise ValueError("unsupported question-chain schema_version")
     if not isinstance(data["candidate_chains"], list):
         raise ValueError("candidate_chains must be an array")
@@ -55,7 +72,8 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
     for raw_chain in data["candidate_chains"]:
         if not isinstance(raw_chain, dict):
             raise ValueError("every candidate chain must be an object")
-        missing_fields = REQUIRED_CHAIN_FIELDS - raw_chain.keys()
+        required_fields = REQUIRED_CHAIN_FIELDS_V11 if schema_version == "1.1" else REQUIRED_CHAIN_FIELDS
+        missing_fields = required_fields - raw_chain.keys()
         if missing_fields:
             raise ValueError(f"candidate chain missing fields: {sorted(missing_fields)}")
 
@@ -84,6 +102,34 @@ def validate(data: dict[str, Any]) -> list[dict[str, Any]]:
         ):
             if not isinstance(raw_chain[list_field], list):
                 raise ValueError(f"{chain_id}: {list_field} must be an array")
+
+        if schema_version == "1.1":
+            if not isinstance(raw_chain["question_package_ids"], list) or not raw_chain["question_package_ids"]:
+                raise ValueError(f"{chain_id}: question_package_ids must be a non-empty array")
+            if not str(raw_chain["discussion_anchor"]).strip():
+                raise ValueError(f"{chain_id}: discussion_anchor is required")
+            nodes = raw_chain["question_nodes"]
+            if not isinstance(nodes, list) or not nodes:
+                raise ValueError(f"{chain_id}: question_nodes must be a non-empty array")
+            source_question_ids = {str(value) for value in raw_chain["source_question_ids"]}
+            node_ids: set[str] = set()
+            for node in nodes:
+                if not isinstance(node, dict):
+                    raise ValueError(f"{chain_id}: every question_node must be an object")
+                missing_node_fields = REQUIRED_NODE_FIELDS - node.keys()
+                if missing_node_fields:
+                    raise ValueError(f"{chain_id}: question_node missing fields: {sorted(missing_node_fields)}")
+                node_id = str(node["node_id"]).strip()
+                if not node_id or node_id in node_ids:
+                    raise ValueError(f"{chain_id}: question_node node_id is empty or duplicated")
+                node_ids.add(node_id)
+                if str(node["question_id"]) not in source_question_ids:
+                    raise ValueError(f"{chain_id}: question_node question_id is not a source_question_id")
+                for node_list_field in ("direct_task_ids", "context_evidence_ids"):
+                    if not isinstance(node[node_list_field], list) or not node[node_list_field]:
+                        raise ValueError(f"{chain_id}: question_node {node_list_field} must be a non-empty array")
+                if not str(node["literal_question"]).strip() or not str(node["interviewer_intent"]).strip():
+                    raise ValueError(f"{chain_id}: question_node text fields cannot be empty")
 
         normalized.append({"case_id": case_id, "mining_prompt_version": data["mining_prompt_version"], **raw_chain})
     return normalized
@@ -133,6 +179,12 @@ def write_to_bank(chains: list[dict[str, Any]], bank_dir: Path, dry_run: bool) -
                 "candidate_strategy_title": chain["candidate_strategy_title"],
                 "primary_direction": chain["direction"]["primary_direction"],
                 "genericity": chain["genericity"],
+                "discussion_anchor": chain.get("discussion_anchor", ""),
+                "main_question": chain["main_question"],
+                "interviewer_intent": chain["interviewer_intent"],
+                "source_question_ids": chain["source_question_ids"],
+                "source_transcript_evidence_ids": chain["source_transcript_evidence_ids"],
+                "question_nodes": chain.get("question_nodes", []),
                 "status": "pending",
                 "review_reason": "自动挖掘的真实面试官提问逻辑，需确认方向归属、通用性和是否与既有策略合并。",
             }
@@ -170,6 +222,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-

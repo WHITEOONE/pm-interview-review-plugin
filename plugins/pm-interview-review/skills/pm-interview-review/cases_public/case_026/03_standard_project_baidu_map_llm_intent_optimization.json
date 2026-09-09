@@ -1,0 +1,12 @@
+{
+  "project_id": "baidu_map_llm_intent_optimization",
+  "project_name": "商业搜索大模型意图理解优化",
+  "source_documents": [{"path": "[local source redacted]"}],
+  "facts": {
+    "problem": {"value": "原规则或小模型在商业/非商业边界、多约束和口语化 Query 中容易遗漏字段或误判。", "evidence_ids": ["BAIDU46-C00183", "BAIDU46-C00184", "BAIDU46-C00185", "BAIDU46-C00186"]},
+    "mechanism": {"value": "大模型对商业 Query 输出是否商业、标准品类、约束条件和意图类型等结构化字段，供召回模块消费；它不是直接召回 POI。", "evidence_ids": ["BAIDU46-C00198", "BAIDU46-C00200", "BAIDU46-C00220"]},
+    "ai_lifecycle": {"value": "前置验证、Prompt、200条固定测试集评测、低于85%类别的 Badcase 迭代、北京上海两城10%灰度、再做50% AB对照。", "evidence_ids": ["BAIDU46-C00191", "BAIDU46-C00226", "BAIDU46-C00228", "BAIDU46-C00229", "BAIDU46-C00231", "BAIDU46-C00232"]},
+    "result": {"value": "意图准确率78%至91%，召回相关率71%至83%，广告CTR 2.30%至3.20%，ECPM提升18%，换 Query率21%降至13%。", "evidence_ids": ["BAIDU46-C00233-R002", "BAIDU46-C00233-R003", "BAIDU46-C00233-R004"]},
+    "boundaries": {"value": "课件未给出实际基座模型品牌、优先调用/回退路由或具体毫秒级时延，不能当成既有项目事实复述。", "evidence_ids": ["BAIDU46-C00191", "BAIDU46-C00236"]}
+  }
+}

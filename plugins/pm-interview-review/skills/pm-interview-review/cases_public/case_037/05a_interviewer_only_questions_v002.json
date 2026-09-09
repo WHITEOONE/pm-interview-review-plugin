@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_037",
+  "source_qa_items_sha256": "16c3c9a82a5d7b9f176672925f331c87b119601f17eafecbf92d0b9728111d0d",
+  "source_transcript_evidence_sha256": "ba71cff2180a3855e5914260de872d8eaecc0268c73457acb3925e42dc6c342b",
+  "projection_notice": "This file contains only question_evidence_ids from the QA split. Candidate answer evidence and candidate text are intentionally absent.",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00008",
+          "timestamp": "01:39",
+          "text": "哦，然后那这个部分你主要做的是一些什么样的事情？能挑一个例子简单的说明一下吗？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q002",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00017",
+          "timestamp": "05:36",
+          "text": "了解，你觉得这个项目里面最困难的点是什么呢？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q003",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00027",
+          "timestamp": "12:01",
+          "text": "你对你们这个组的目标和它当前的问题了解吗？你们作为这个内容组，你们的第一目标是要提升什么？为了提升什么？提升这个目标的话，当前最大的困难是什么？做了哪些分析？做了哪些论证？你认为从你的经验里面有哪些可以做的事情，能够帮助到这个组的大的目标的完成？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q004",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00033",
+          "timestamp": "15:57",
+          "text": "嗯，那你认为你现在有几段实习了？你认为就是产品经理需要具备什么样的素质？这些素质在项目里是如何体现的？你能举一些例子吗？"
+        },
+        {
+          "transcript_evidence_id": "T00035",
+          "timestamp": "16:16",
+          "text": "或者说你认为一个优秀的产品经理应该具备什么样的素质？这些素质有可能你有，有可能你没有，你也可以举你没有的话，你就举你身边看到的优秀的产品的例子。"
+        }
+      ]
+    },
+    {
+      "question_id": "Q005",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00038",
+          "timestamp": "18:02",
+          "text": "嗯，那你有哪一个项目是能体现出去洞察客户需求和拆解问题的思路吗？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q006",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00041",
+          "timestamp": "19:32",
+          "text": "什么叫人工效率？效率是一个通用的。东西。怎么叫？怎么定义它的人工效率？"
+        },
+        {
+          "transcript_evidence_id": "T00043",
+          "timestamp": "19:59",
+          "text": "他。你举个例子啊，一个维修人员，他可能要修车，修车假设他这个 SOP 有 10 个步骤，每个步骤给他约定了几个，多久能完成？对，那维修人员每完成一个步骤，需要在你这个 APP 上打卡吗？嗯，是的是的。知道他们数据。"
+        },
+        {
+          "transcript_evidence_id": "T00045",
+          "timestamp": "20:47",
+          "text": "OK，你的施工效率的最后的值是什么呢？它的分子分母是什么呢？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q007",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00050",
+          "timestamp": "22:39",
+          "text": "那我再问一个问题，就是你已知现在维修人员的效率是低的。他有可能有很多种原因导致他当前的效率低，你为什么就确认搭建这个 agent 有这个东西 AI 问答就是。就能大幅提升它的效率，以及它就是你当前最高优要做的呢？或许它还有其他的因素。"
+        },
+        {
+          "transcript_evidence_id": "T00052",
+          "timestamp": "23:32",
+          "text": "这个结论是怎么得出来的呢？"
+        },
+        {
+          "transcript_evidence_id": "T00055",
+          "timestamp": "25:19",
+          "text": "嗯，所以你最后是把每个环节最后按照 AI 是否能具备这样的能力来决定你要不要做这件事情吗？但好像不是，这几个是对你业务目标。能够最快完成，或者是对他影响最大的一个方式呢？"
+        },
+        {
+          "transcript_evidence_id": "T00057",
+          "timestamp": "25:41",
+          "text": "对，我听下来，就是各个解拆完了，拆完了，你看 AI 能在这里面做什么？但 AI 能做的一定是你当下最缺的吗？一定是你当下提升这个效率最需要解决的吗？"
+        },
+        {
+          "transcript_evidence_id": "T00059",
+          "timestamp": "26:06",
+          "text": "对。"
+        }
+      ]
+    },
+    {
+      "question_id": "Q008",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00061",
+          "timestamp": "27:27",
+          "text": "嗯，了解。假，我给你一个假设的场景吧，嗯，如果你现在是学校超市的负责人。学校超市的所有的你都可以去做一些调整或者管理，你有一个目标是要让明年，接下来的一年里，学校超市的利润率。更大，利润更大，拿到更多的利润。你觉得这个问题可以从哪些方面去思考？和从哪些方面去提升和优化？你可以大概想个半分钟，然后说一说你的想法。"
+        }
+      ]
+    },
+    {
+      "question_id": "Q009",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00069",
+          "timestamp": "36:19",
+          "text": "那除了在求职过程中，你还有在其他方面有哪些深度使用 AI 的场景吗？"
+        },
+        {
+          "transcript_evidence_id": "T00071",
+          "timestamp": "36:31",
+          "text": "能举一个你用的最深入的一个例子，给我讲讲你用是怎么用的？你希望它达成什么样？你在过程中遇到一些什么样的问题？那。让你自己思考比较多的是哪方面？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q010",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00019",
+          "timestamp": "06:46",
+          "text": "那你能不能讲一讲你的思路呢？因为我听到了一个结果，就是你筛选的。条件是什么？好。那怎，你认为什么样的筛选条件是合理的，或者说是全面的？那你对这个思考过程是一个什么样的呢？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q011",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00022",
+          "timestamp": "08:43",
+          "text": "我举个例子呀。你要挑选好的评论，你的出发点是要促进这个商品的转化。那么首先你要挑的肯定是好评。是。然后第二是好评里面可能有很多是注水的，就是那种量的那种，那你要把这部分的剔除掉。然后第三就是可能它是看似是好评，但是呢其实没有特别大的作用，之前的用户互动很少，那其实你我刚刚讲的就是一个假设的例子。我按照有这么一个事情，我来思考有几个维度。我想听的是，你对于这个有什么样的思考？因为我听到目前为止，基本上都是有什么条件，我去用什么条件。那是不是除了这些条件以外，我还应不应该有其他的条件？我这些条件到底合，已有的条件合不合理？我需不需要新增新有的？是不是还有一些风险项我没有考虑到？就有，你在这方面，你如果之前没有的话，你可以现在想想，如果让你重新来做这件事情，你会怎么去想？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q012",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00052",
+          "timestamp": "23:32",
+          "text": "这个结论是怎么得出来的呢？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q013",
+      "scope_hint": "",
+      "project_id": "",
+      "topic": "",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00055",
+          "timestamp": "25:19",
+          "text": "嗯，所以你最后是把每个环节最后按照 AI 是否能具备这样的能力来决定你要不要做这件事情吗？但好像不是，这几个是对你业务目标。能够最快完成，或者是对他影响最大的一个方式呢？"
+        },
+        {
+          "transcript_evidence_id": "T00057",
+          "timestamp": "25:41",
+          "text": "对，我听下来，就是各个解拆完了，拆完了，你看 AI 能在这里面做什么？但 AI 能做的一定是你当下最缺的吗？一定是你当下提升这个效率最需要解决的吗？"
+        },
+        {
+          "transcript_evidence_id": "T00059",
+          "timestamp": "26:06",
+          "text": "对。"
+        }
+      ]
+    }
+  ]
+}

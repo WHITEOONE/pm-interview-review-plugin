@@ -1,0 +1,13 @@
+{
+  "case_id": "case_023",
+  "project_id": "kuaishou_query_product_relevance",
+  "fact_card": {
+    "business_context": "解决快手电商搜索结果页的相关性问题，重点提升商品意图词、特别是含属性 query 下的搜索体验，并间接带动搜索订单与 GMV。",
+    "metric_definition": "Badcase 率为评估不相关 item 数除以总评估 item 数；0 分和 1 分结果都属于需治理的 Badcase。",
+    "problem_analysis": "整体 Badcase 的问题需要按词类、属性 query 和商品信息缺失/错误等层级拆分，不能把不同层级的 80% 压缩成一个单一口径。",
+    "ai_boundary_and_validation": "算法侧训练商品信息生成模型；产品负责定义可用性并验收。上线前对随机抽样 1 万条商品做人工标注，准确率阈值大于 90%、召回率阈值大于 95%，实际准确率 93%、召回率 98%。",
+    "strategy": "先识别属性 query，再从商品信息表获取属性，并优化 query—商品相关性打分中的属性相关性部分；同时对属性类 query 做商品卡样式优化。",
+    "experiment_and_result": "base、仅相关性策略、相关性策略加样式、仅样式四组各 25%。最优组合组 Badcase 为 4.1%，搜索 GMV 由 1000 万到 1002.4 万（+0.24%），搜索订单由 50 万到 50.135 万（+0.27%）。",
+    "role_boundary": "产品负责问题分析、评测标准与质量检查、需求和策略推进、实验验收；算法负责模型训练与工程实现。"
+  }
+}

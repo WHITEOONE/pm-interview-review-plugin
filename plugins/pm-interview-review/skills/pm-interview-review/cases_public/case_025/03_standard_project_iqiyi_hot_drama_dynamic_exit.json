@@ -1,0 +1,12 @@
+{
+  "project_id": "iqiyi_hot_drama_dynamic_exit",
+  "cache_reused_from": "cases/case_024/03_standard_project_iqiyi_hot_drama_dynamic_exit.json",
+  "source_document_sha256": "2814071fc074ce8899932d3d0729e5cbb11fbdc3f6876c060b9a7dd8e7a5efe9",
+  "facts": {
+    "problem": "固定定坑不能适应不同大剧表现，造成头部曝光浪费。",
+    "current_strategy": "按节目计算动态退场阈值：X为新增用户播转率开始下降的拐点，Y为其他节目单UV收入超过本节目的拐点，N=min(X,Y)。",
+    "role_boundary": "运营负责内容方协作和排期；PM做问题分析、策略定义和实验推进；算法工程计算、实现策略。",
+    "stage_boundary": "当前策略是全人群定坑；用户—节目类型的分级定坑是后续方案，不能描述为一期已上线。"
+  },
+  "evidence_ids": ["IQYDRAMA46-C00150", "IQYDRAMA46-C00152", "IQYDRAMA46-C00153", "IQYDRAMA46-C00154", "IQYDRAMA46-C00142", "IQYDRAMA46-C00147"]
+}

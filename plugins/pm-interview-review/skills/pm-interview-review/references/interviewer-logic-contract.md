@@ -65,6 +65,41 @@
 - `direction.primary_direction` 只能使用 `config/interviewer_direction_taxonomy.json` 中的方向 ID。
 - `genericity=company_specific` 的内容保存为证据，但不得进入正式策略库。
 
+## V1.1：题目包驱动的连续提问链
+
+V1.0 只记录摘要题干与证据编号，无法保证“场景、主问和子问”没有在压缩中丢失。新的提问逻辑挖掘必须使用 V1.1；V1.0 仅保留历史兼容。
+
+V1.1 顶层 `schema_version` 为 `1.1`，并在每条链增加：
+
+```json
+{
+  "question_package_ids": ["QP-case_035-001", "QP-case_035-002"],
+  "discussion_anchor": "云游戏中待上架游戏的预约与上线提醒功能",
+  "question_nodes": [
+    {
+      "node_id": "IQN-case_035-001",
+      "question_id": "Q035-09",
+      "question_package_id": "QP-case_035-001",
+      "literal_question": "设计预约提醒的核心路径，并说明异常边界。",
+      "direct_task_ids": ["task_1", "task_2"],
+      "interviewer_move": "interviewer_initiated_case",
+      "context_evidence_ids": ["T00091", "T00093"],
+      "interviewer_intent": "验证主链路和异常状态设计是否完整。",
+      "intent_confidence": "high"
+    }
+  ]
+}
+```
+
+字段约束：
+
+- `question_package_ids` 必须引用本次 `04a_question_packages_v001.json` 中真实存在的包；
+- `discussion_anchor` 说明正在讨论的对象，不能只是“异常处理”“指标口径”等抽象能力词；
+- `question_nodes` 按面试官原始顺序保存。`node_id` 在同一链内唯一；每个节点保留全部 `direct_task_ids`，不得用抽象标题替代；
+- `context_evidence_ids` 必须来自该节点题目形成期；
+- `trigger_condition` 保留为链级“提问推进条件”。对面试官主动 Case，必须写明主动场景设定；只有真实追问才可描述候选人前序信息形态。
+- V1.1 审核队列必须同时展示 `discussion_anchor`、`main_question`、`interviewer_intent` 和 `question_nodes`，老师不能只依据抽象策略标题审核。
+
 ## 题库状态流转
 
 ```text
@@ -81,6 +116,3 @@ case artifact → occurrences.jsonl → review_queue.jsonl → strategy_cards.js
 - 题库只保存 `case_id`、问题 ID、逐字稿证据 ID 和抽象化提问逻辑。
 - 不保存学生姓名、联系方式、简历内容或无关个人信息。
 - 需要回看原话时，通过 `case_id` 在受控案例目录中定位；不要把完整逐字稿复制进题库。
-
-
-

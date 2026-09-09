@@ -81,6 +81,3 @@
 所有 `bank_status` 固定为 `candidate`，所有 `teacher_review_required` 固定为 `true`。
 
 如果逐字稿没有有效面试官问题，输出空数组，并说明原因；不要为了填充题库虚构问题链。
-
-
-

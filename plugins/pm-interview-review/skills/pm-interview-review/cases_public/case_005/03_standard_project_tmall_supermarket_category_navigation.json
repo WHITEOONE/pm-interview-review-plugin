@@ -1,0 +1,40 @@
+{
+  "project_id": "tmall_supermarket_category_navigation",
+  "project_name": "首页图标分类导航功能优化",
+  "business_background": [
+    {
+      "fact": "项目是团队订单增长OKR的拆解子项，实习同学可分析和优化猫超私域首页流量分发效率。",
+      "course_evidence_ids": ["47C-TMALL-NAV-C00126", "47C-TMALL-NAV-C00127", "47C-TMALL-NAV-C00128"]
+    }
+  ],
+  "problem_evidence": [
+    {
+      "fact": "62%搜索请求为二级品类词，17.3%用户点击推荐商品后返回搜索对应二级品类，12%负向反馈涉及找不到或推荐不准。",
+      "course_evidence_ids": ["47C-TMALL-NAV-C00138", "47C-TMALL-NAV-C00139", "47C-TMALL-NAV-C00142"]
+    }
+  ],
+  "solution": [
+    {
+      "fact": "增加固定与流动二级品类导航，并使用召回、粗筛、精筛三层机制。",
+      "course_evidence_ids": ["47C-TMALL-NAV-C00146", "47C-TMALL-NAV-C00147", "47C-TMALL-NAV-C00168", "47C-TMALL-NAV-C00179", "47C-TMALL-NAV-C00184"]
+    }
+  ],
+  "ownership_boundaries": [
+    {
+      "fact": "实习同学负责竞品调研、PRD、评审、跟进开发测试、定制推荐机制和效果回归；产品定义规则，算法提供推荐接口并配合优化模型，不能把算法实现说成产品独立完成。",
+      "course_evidence_ids": ["47C-TMALL-NAV-C00103-R003", "47C-TMALL-NAV-C00213-R002", "47C-TMALL-NAV-C00213-R005"]
+    }
+  ],
+  "project_difficulty": [
+    {
+      "fact": "灰度初期存在同质化和相关性问题，课件只明确记载多源召回、多样性控制和动态调权；没有明确记载行为衰减因子与重复度扣分的具体公式。",
+      "course_evidence_ids": ["47C-TMALL-NAV-C00216"]
+    }
+  ],
+  "result_metrics": [
+    {
+      "fact": "1%灰度CTR相对+1.4%、订单+0.07万；全量CTR相对+1.29%、订单+8.8万。",
+      "course_evidence_ids": ["47C-TMALL-NAV-C00208-R003", "47C-TMALL-NAV-C00208-R004"]
+    }
+  ]
+}

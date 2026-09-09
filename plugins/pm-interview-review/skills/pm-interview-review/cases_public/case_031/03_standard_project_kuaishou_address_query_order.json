@@ -1,0 +1,14 @@
+{
+  "project_id": "kuaishou_address_query_order",
+  "reused_from": "cases/case_030/03_standard_project_kuaishou_address_query_order.json",
+  "facts": {
+    "team_goal": "搜索GMV与订单；复搜复购为体验指标。",
+    "project_goal": "提升寻址词GMV与订单。",
+    "problem": "寻址词PV占50%、CTR为4.1%，低于商品词5.5%；相关性评测无核心问题，结果页缺少店铺或直播间直达入口。",
+    "estimate": "寻址词PV占比50%乘以转化率5%乘以方案覆盖80%，预估大盘GMV提升2%；以1亿元基线GMV计，约增加200万元。",
+    "solution": "在主播、店铺、品牌和寻址加商品等寻址意图下增加店铺卡，区分直播态和非直播态。多候选按query类型使用相关性、店铺类型、粉丝数和开播状态圈选，结果页仅展示一家。",
+    "experiment": "50/50 A/B；搜索大盘GMV从1000万到1019.3万，提升1.9%；寻址意图GMV从700万到722.4万，提升3.2%；店铺卡归因GMV为30.3万。",
+    "role_boundary": "产品负责问题分析、策略方案、PRD、实验设计与效果回收；算法、工程、UI、DPM等分别负责专业实现与支持。"
+  },
+  "evidence_ids": ["47B-KS-ADDRESS-C00053", "47B-KS-ADDRESS-C00054", "47B-KS-ADDRESS-C00061", "47B-KS-ADDRESS-C00069-R002", "47B-KS-ADDRESS-C00069-R006", "47B-KS-ADDRESS-C00097", "47B-KS-ADDRESS-C00101", "47B-KS-ADDRESS-C00102", "47B-KS-ADDRESS-C00105-R002", "47B-KS-ADDRESS-C00108-R002", "47B-KS-ADDRESS-C00108-R003", "47B-KS-ADDRESS-C00110-R003", "47B-KS-ADDRESS-C00110-R004", "47B-KS-ADDRESS-C00112-R003", "47B-KS-ADDRESS-C00118-R002"]
+}

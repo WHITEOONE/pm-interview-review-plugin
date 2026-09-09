@@ -1,0 +1,303 @@
+{
+    "schema_version":  "1.0",
+    "purpose":  "Public course-selection, project-fact-card, and interviewer-question artifacts. Excludes transcripts, candidate answers, and replay reports.",
+    "file_count":  74,
+    "files":  [
+                  {
+                      "relative_path":  "case_002/03_standard_project_bytedance_ai_outbound_script_template.json",
+                      "sha256":  "d003e137641ecbbd7b981445004d055bed1340c81f6c4ec01e10e5421010afad"
+                  },
+                  {
+                      "relative_path":  "case_002/03_standard_project_bytedance_ai_qa_feiyu_crm.json",
+                      "sha256":  "3a6bce31c464b50983cd99bac942f68ce64ac2b08c4952c5a95bab27cf5ef708"
+                  },
+                  {
+                      "relative_path":  "case_003/03_standard_project_baidu_map_list_comment_display.json",
+                      "sha256":  "ab3e8008b81d6233c89933fe94356bac4d324ff226bb049be5ad9fccfd2f9b51"
+                  },
+                  {
+                      "relative_path":  "case_004/03_standard_project_tencent_video_wechat_plugin_app_pull.json",
+                      "sha256":  "a5e2cbe3044b0375deeb59d8a25ebbb6892cf7999f5b69e9de66302ee12ac82e"
+                  },
+                  {
+                      "relative_path":  "case_004/03_standard_project_tmall_addon_purchase_distribution.json",
+                      "sha256":  "90ad0d27ee959d73de906a514750ddb533c718d9fc06903082126d809ebaff60"
+                  },
+                  {
+                      "relative_path":  "case_004/03_standard_project_tmall_supermarket_category_navigation.json",
+                      "sha256":  "57b9901880b21eedb98f0fc1ac7193af1c2c46dde7f20328afb7b92653a3bf39"
+                  },
+                  {
+                      "relative_path":  "case_005/03_standard_project_tmall_addon_purchase_distribution.json",
+                      "sha256":  "eac6da22654c36fb6bdbfee45f75e8feb8950734258fc880d60ce53d786d2ccd"
+                  },
+                  {
+                      "relative_path":  "case_005/03_standard_project_tmall_supermarket_category_navigation.json",
+                      "sha256":  "252f24be279eaaf4e1257188e34dfa9504b73592d4cc9afaadae63bbcde096cf"
+                  },
+                  {
+                      "relative_path":  "case_006/03_standard_project_tencent_video_splash_click_allocation.json",
+                      "sha256":  "151c7c6134b8a0b28a3c8417e6925be0dda59a56638687f43974a7fe6eae7d63"
+                  },
+                  {
+                      "relative_path":  "case_006/03_standard_project_tencent_video_wechat_plugin_app_pull.json",
+                      "sha256":  "85c1b84164b21d619da867b9671d2aecf1476ab166c0c02328b306326b7a4a95"
+                  },
+                  {
+                      "relative_path":  "case_007/03_standard_project_tencent_video_wechat_plugin_app_pull.json",
+                      "sha256":  "d0b8870a619ed1f4986b47446c136348924383c02f407e74f62c3db14e7a20ca"
+                  },
+                  {
+                      "relative_path":  "case_007/09_interviewer_question_chains.json",
+                      "sha256":  "4186babd9ad81cc4d3db3d2d914cfdb2dfba81a423a6b00771d5b140aaf76c03"
+                  },
+                  {
+                      "relative_path":  "case_008/03_standard_project_tmall_addon_purchase_distribution.json",
+                      "sha256":  "49015d178371d8e3c77d65b0d0ae9414cddb79d314a944e5973db8513f343eb6"
+                  },
+                  {
+                      "relative_path":  "case_008/09_interviewer_question_chains.json",
+                      "sha256":  "b669e865a8fff8923fc438300b77d57a59539d8bed42ba929d1f8d7150e18c5e"
+                  },
+                  {
+                      "relative_path":  "case_009/03_standard_project_baijiahao_toutiao_author_recruitment.json",
+                      "sha256":  "74bd4343dd1fddcd08d3eab6f9018e9a13ab97d5a4760d34e4a9df75e2c1601e"
+                  },
+                  {
+                      "relative_path":  "case_009/03_standard_project_douyin_brand_zone_star_search.json",
+                      "sha256":  "efecd14761a7087be2993b20eec64e830d03886e4e32c05955ae9ec4db8bc2a7"
+                  },
+                  {
+                      "relative_path":  "case_009/09_interviewer_question_chains.json",
+                      "sha256":  "ecf1b68b1df942784ffae5084d09e56cd16fe087c40d7f073ee7eeb1ec841a21"
+                  },
+                  {
+                      "relative_path":  "case_010/09_interviewer_question_chains.json",
+                      "sha256":  "1363945f6a1a6d1264b6e8007633ada0b54a3074fe3b4490aa0f472215a30df0"
+                  },
+                  {
+                      "relative_path":  "case_017/03_standard_project_jd_ai_technician_qa.json",
+                      "sha256":  "7670310a9ec3ee689fe7ad0519c00d2aafd1edc5466e5c0fe4a74ef628771f50"
+                  },
+                  {
+                      "relative_path":  "case_017/03_standard_project_meituan_powerbank_replenishment_workbench.json",
+                      "sha256":  "49739e4737348ae5db638b25a35126fb32c8f10c84d62dffbf0882e370bf1fb2"
+                  },
+                  {
+                      "relative_path":  "case_017/03_standard_project_meituan_powerbank_third_party_dispatch.json",
+                      "sha256":  "c7e5a82519a0c963fe9762c6decfc82c70695897a2afa52e7cd676f156b89b40"
+                  },
+                  {
+                      "relative_path":  "case_017/09_interviewer_question_chains.json",
+                      "sha256":  "3fc09bb3b9c7248ad7dd85cc777431c4000955e62fed8bef618a95e72d7fbd7f"
+                  },
+                  {
+                      "relative_path":  "case_018/09_interviewer_question_chains.json",
+                      "sha256":  "bfbea60b5f29afbe907a191ef499e69bce33be948ff953fa7fcc351605b1e456"
+                  },
+                  {
+                      "relative_path":  "case_019/03_standard_project_kuaishou_address_query_order.json",
+                      "sha256":  "8720f5b1047715d95cec299426cfe3763d43431d6b4ad7fee10c90a8bf0f0b8f"
+                  },
+                  {
+                      "relative_path":  "case_019/03_standard_project_kuaishou_new_user_search_conversion.json",
+                      "sha256":  "4719dce7901ac5dceb2a9fea88a76b7dee3ce2fc536acf5750b7e13ece7441b9"
+                  },
+                  {
+                      "relative_path":  "case_019/09_interviewer_question_chains.json",
+                      "sha256":  "f973db10c4b3f73436028b7bf4fb1c3e34d9beb0de7ddde1f3cd781399339df9"
+                  },
+                  {
+                      "relative_path":  "case_020/03_standard_project_bytedance_ai_outbound_script_template.json",
+                      "sha256":  "5b8dab29f47028e21aa291bd5e085a136d86848125500199209e59095f9d17b7"
+                  },
+                  {
+                      "relative_path":  "case_020/03_standard_project_bytedance_ai_qa_feiyu_crm.json",
+                      "sha256":  "3eb01ac74493470882ef83bc46f4d9c32972f32711982e70c59c67a2704785dd"
+                  },
+                  {
+                      "relative_path":  "case_020/09_interviewer_question_chains.json",
+                      "sha256":  "c419738ad6f59024ec39a7387cc1541d75efbee3a8a4d3e0153006522fc2720d"
+                  },
+                  {
+                      "relative_path":  "case_021/03_standard_project_douyin_ai_brand_proposal.json",
+                      "sha256":  "f3eca1f92770b99d97c7566f25bc2dd081491f74d75d923932dee2df361973c2"
+                  },
+                  {
+                      "relative_path":  "case_021/03_standard_project_douyin_brand_zone_star_search.json",
+                      "sha256":  "c2019b9fe176f25c908389531cf55fc919e0c32ab84420cf3974bc16b1c8ca7e"
+                  },
+                  {
+                      "relative_path":  "case_021/09_interviewer_question_chains.json",
+                      "sha256":  "c4fde3e463da4e82c6c477b927f3991760f711564038d91778978f57cab7f9b9"
+                  },
+                  {
+                      "relative_path":  "case_022/03_standard_project_douyin_merchant_growth_incentive_visibility.json",
+                      "sha256":  "712cc03c62e892cfdfbe0dc586293ee6b2d661b320a79b22d38c32a84fa02927"
+                  },
+                  {
+                      "relative_path":  "case_022/03_standard_project_kuaishou_query_product_relevance.json",
+                      "sha256":  "440b750ab48bde116f8fa9705a51f92eb03330a211ef50764bc5dc00848e2c2a"
+                  },
+                  {
+                      "relative_path":  "case_022/09_interviewer_question_chains.json",
+                      "sha256":  "11f48b6e8d0b644789edd752077ffde212e667d76598e0f7da2f98bda3c71d87"
+                  },
+                  {
+                      "relative_path":  "case_023/03_standard_project_douyin_merchant_growth_incentive_visibility.json",
+                      "sha256":  "94f3fd1694196bfc197cee7df505264beb54d844394c2a6373c57836cc9d1285"
+                  },
+                  {
+                      "relative_path":  "case_023/03_standard_project_kuaishou_query_product_relevance.json",
+                      "sha256":  "2b047e1ae1192db634ec18f61fdffaaa45a97f31a6af8b46db3849361f77a1b2"
+                  },
+                  {
+                      "relative_path":  "case_023/09_interviewer_question_chains.json",
+                      "sha256":  "f99a0557b9465956c4f571c7c2dede28a73b8c6e557b75275b1ee5a8a5b5711b"
+                  },
+                  {
+                      "relative_path":  "case_024/03_standard_project_baidu_map_llm_intent_optimization.json",
+                      "sha256":  "348da4b17e2ba91b4f4e3ba1591b9cd202ffb19904e4e61da23cf30ab25fd21c"
+                  },
+                  {
+                      "relative_path":  "case_024/03_standard_project_iqiyi_feed_category_diversification.json",
+                      "sha256":  "1e3ec3f7f327c9e4224afe305d337af5d66cb4ada5276578606b10d835f4ccd6"
+                  },
+                  {
+                      "relative_path":  "case_024/03_standard_project_iqiyi_hot_drama_dynamic_exit.json",
+                      "sha256":  "29dd501b7b9e9f4d556b5b6a12e3f094e2ddf1e6ec23dcf124ede71834360f49"
+                  },
+                  {
+                      "relative_path":  "case_024/09_interviewer_question_chains.json",
+                      "sha256":  "b1b2e4cd2fd10e7f64ee2ed984a5dea1f23c08c9d592671ccb5c9017390aa3c1"
+                  },
+                  {
+                      "relative_path":  "case_025/03_standard_project_baidu_map_llm_intent_optimization.json",
+                      "sha256":  "63151a90f297b08b25766b2504129738283fa02261affe0480a1e1d70a3c834a"
+                  },
+                  {
+                      "relative_path":  "case_025/03_standard_project_iqiyi_hot_drama_dynamic_exit.json",
+                      "sha256":  "d278dcb1d279bc71b78ec7fab7cc1ff61ca8517d720f76968cf8e9db6bb1ffa2"
+                  },
+                  {
+                      "relative_path":  "case_025/09_interviewer_question_chains.json",
+                      "sha256":  "3ddb2f0cca0ff1809b0c69de07a88a9a07de864ef8a4b31ccf6c4ae4bcab8ea4"
+                  },
+                  {
+                      "relative_path":  "case_026/03_standard_project_baidu_map_llm_intent_optimization.json",
+                      "sha256":  "8a15ed200e82661d3a983029210ae1a089b3cf1f21b47d1018787f7dedd28236"
+                  },
+                  {
+                      "relative_path":  "case_026/03_standard_project_baidu_map_poi_label_taxonomy.json",
+                      "sha256":  "101be3b5d32c12885fe06c12788be6b89f6c16ffa7bc21432eaaa640da8b5383"
+                  },
+                  {
+                      "relative_path":  "case_026/03_standard_project_iqiyi_feed_category_diversification.json",
+                      "sha256":  "52bfd1ef9ea2e997cc3e2f5a0f13b094215f5dccf580d662cfb3fd6020bf4cb1"
+                  },
+                  {
+                      "relative_path":  "case_026/03_standard_project_iqiyi_hot_drama_dynamic_exit.json",
+                      "sha256":  "f7b611016419a8209b55eae75456189b06836601a574188b82ee926d2de67961"
+                  },
+                  {
+                      "relative_path":  "case_026/09_interviewer_question_chains.json",
+                      "sha256":  "c8b0f89a90ba4a1b8003a6f9d3e945a8be9ca00d954ae9c3d886d5736a0d7db4"
+                  },
+                  {
+                      "relative_path":  "case_027/03_standard_project_baidu_map_llm_intent_optimization.json",
+                      "sha256":  "3785a9cde970ddca48e8937c2c882298d2d0f8ec55a0eb0e564c857519066e9b"
+                  },
+                  {
+                      "relative_path":  "case_027/03_standard_project_baidu_map_poi_label_taxonomy.json",
+                      "sha256":  "fdac10e5e5683fc591e9628f23a5883de3998bf948c2269f0da32d9e866c90fa"
+                  },
+                  {
+                      "relative_path":  "case_027/09_interviewer_question_chains.json",
+                      "sha256":  "53a23d45befc7f9d43b763f96a104414e15a6a41999b36d499bcb6ef437ef92a"
+                  },
+                  {
+                      "relative_path":  "case_028/03_standard_project_baijiahao_toutiao_author_recruitment.json",
+                      "sha256":  "74bd4343dd1fddcd08d3eab6f9018e9a13ab97d5a4760d34e4a9df75e2c1601e"
+                  },
+                  {
+                      "relative_path":  "case_028/03_standard_project_douyin_brand_zone_star_search.json",
+                      "sha256":  "efecd14761a7087be2993b20eec64e830d03886e4e32c05955ae9ec4db8bc2a7"
+                  },
+                  {
+                      "relative_path":  "case_028/09_interviewer_question_chains.json",
+                      "sha256":  "e22899f036332e1d7aff726d2a25473a69afe57724d8e585ac91caaad3cf4a24"
+                  },
+                  {
+                      "relative_path":  "case_029/09_interviewer_question_chains.json",
+                      "sha256":  "526cd6ec0d39163cf95387dd3234c2b5872298c60a1ace6cf9aaaa227121b005"
+                  },
+                  {
+                      "relative_path":  "case_030/03_standard_project_kuaishou_address_query_order.json",
+                      "sha256":  "e21722b3f35103d9df835b6592243e61b99e494c9bee02c4133f84314f945ca0"
+                  },
+                  {
+                      "relative_path":  "case_030/03_standard_project_kuaishou_new_user_search_conversion.json",
+                      "sha256":  "23ed7768bf6a19895fff2f59f960a0d05d236272959208ce5a4478bd2e1a3023"
+                  },
+                  {
+                      "relative_path":  "case_030/09_interviewer_question_chains.json",
+                      "sha256":  "eda1c7a0699c4d13a31e670394b1ac89e0ebdd7230bde4ea877804a699c32a6b"
+                  },
+                  {
+                      "relative_path":  "case_031/03_standard_project_kuaishou_address_query_order.json",
+                      "sha256":  "504f23d1411572284a8c21124f42ef1273fbc010cba4c5a9cff76856d0a580ec"
+                  },
+                  {
+                      "relative_path":  "case_031/05a_interviewer_only_questions_v021_targeted.json",
+                      "sha256":  "dbe17984e1774e13be8810f8fb5144d17bbce7494de7bf3021e56ad728921680"
+                  },
+                  {
+                      "relative_path":  "case_031/09_interviewer_question_chains.json",
+                      "sha256":  "08485e152c84ac34742f6445959ae762cfaa4c8e98eaaaefee42edc996e052a5"
+                  },
+                  {
+                      "relative_path":  "case_032/05a_interviewer_only_questions_v002.json",
+                      "sha256":  "579473905b1bc734ca0581eebf962bee1d1f85fd3a3d180c08da54bd9326e833"
+                  },
+                  {
+                      "relative_path":  "case_032/05a_interviewer_only_questions_v003.json",
+                      "sha256":  "384f3bc7cf511d9a79fa1296b1ac75975f49dbf01882c48fc77b67c2e9d63ff0"
+                  },
+                  {
+                      "relative_path":  "case_032/09_interviewer_question_chains.json",
+                      "sha256":  "0b7a78dececb73d8baae2fc4bf9a8a78ac91d6b1bfadad4f506c41e787bd1d7d"
+                  },
+                  {
+                      "relative_path":  "case_035/03_standard_project_gaode_chauffeur_navigation_dwell_coupon.json",
+                      "sha256":  "4b40d36a57a21e6853072c62dd75b2325bd015d2c0450833485963b442a93139"
+                  },
+                  {
+                      "relative_path":  "case_035/03_standard_project_gaode_growth_ai_activity_audit.json",
+                      "sha256":  "5f27e17205499636f3a93aaf09238f60be3a316251fd152122490c4ac50f8cf6"
+                  },
+                  {
+                      "relative_path":  "case_035/09_interviewer_question_chains.json",
+                      "sha256":  "20765344c746e45fa1fb1080b4d526d3a73d696897c9b584bf79e05c1d073c05"
+                  },
+                  {
+                      "relative_path":  "case_036/03_standard_project_baijiahao_homepage_ad_revenue_antifraud.json",
+                      "sha256":  "90c6a0a93aa58948206ef760cee4bea22c730bc96942766b99a46a278f008778"
+                  },
+                  {
+                      "relative_path":  "case_036/03_standard_project_jd_ai_technician_workorder_embedding.json",
+                      "sha256":  "d41b5fbc7d1b36909838b79b881f559a6a306da1703d0af8b6458b0300ff4234"
+                  },
+                  {
+                      "relative_path":  "case_037/03_standard_project_jd_ai_technician_qa.json",
+                      "sha256":  "c7678446d36b9a5427c369c9ecce1b5070e64712b71e940ac854b08bcb898f46"
+                  },
+                  {
+                      "relative_path":  "case_037/05a_interviewer_only_questions_v002.json",
+                      "sha256":  "483ebf5f7c36216229ee2d1b283d825123dd34b7127e51fbaa4a5285cd14a465"
+                  },
+                  {
+                      "relative_path":  "case_037/09_interviewer_question_chains.json",
+                      "sha256":  "535ea0cc22777309b0aed7b14d88b45b6c8c1d7bd230e7e5e6cf2da522db4c75"
+                  }
+              ]
+}

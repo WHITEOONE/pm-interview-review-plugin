@@ -1,0 +1,12 @@
+{
+  "project_id": "baidu_map_llm_intent_optimization",
+  "reused_from_case": "case_026",
+  "facts": {
+    "problem": "原规则或小模型在商业/非商业边界、多约束和口语化Query中容易遗漏字段或误判。",
+    "mechanism": "大模型只对商业Query输出是否商业、标准品类、位置/约束条件和意图类型等结构化字段；召回模块消费字段并从POI库召回，模型不直接召回POI。",
+    "lifecycle": "前置验证、Prompt撰写、200条固定Query测试集、低于85%类别的Badcase迭代、北京上海两城10%灰度、50%AB对照和全量上线。",
+    "result": "意图准确率78%至91%，召回相关率71%至83%，广告CTR2.30%至3.20%，ECPM提升18%，换Query率21%降至13%。",
+    "responsibility": "PM与算法共同完成问题根因、方案规范、Prompt初版、样本库和评测；评估团队参与评测；算法和工程负责模型、链路实现及接入。"
+  },
+  "evidence_ids": ["BAIDU46-C00204", "BAIDU46-C00208", "BAIDU46-C00220", "BAIDU46-C00226", "BAIDU46-C00228", "BAIDU46-C00229", "BAIDU46-C00231", "BAIDU46-C00233-R002", "BAIDU46-C00233-R004", "BAIDU46-C00236-R007"]
+}

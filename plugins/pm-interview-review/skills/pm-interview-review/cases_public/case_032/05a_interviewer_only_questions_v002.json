@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_032",
+  "source_qa_items_sha256": "4aa908e34c2ea82d64fb45d4f752676c03093ef94d7e5f9cba4fe9d29cabd073",
+  "source_transcript_evidence_sha256": "ec81a1a3973d137de4a4f5a4cfe7263d891606fbad0caa1dbec282c91cb40300",
+  "projection_notice": "This file contains only question_evidence_ids from the QA split. Candidate answer evidence and candidate text are intentionally absent.",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "scope_hint": "project_specific",
+      "project_id": "baidu_map_llm_intent_optimization",
+      "topic": "商业搜索大模型意图理解项目介绍",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00005",
+          "timestamp": "02:32",
+          "text": "嗯，理解。我对这段百度地图搜推的经验可能会更感兴趣点，你有提到说。你去做了意图理解策略的优化，能方便详细的介绍一下这个项目吗？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q002",
+      "scope_hint": "project_specific",
+      "project_id": "baidu_map_llm_intent_optimization",
+      "topic": "CTR 指标范围澄清",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00009",
+          "timestamp": "05:47",
+          "text": "OK，然后我还想理解一下，你有提到搜索广告的 CTR 涨了接近 40 个点，这里是指的是，你去处理的那些意图理解策略所覆盖的 case 有相关的影响，还是说整个 overall 的数据有相应的涨？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q003",
+      "scope_hint": "project_specific_without_courseware",
+      "project_id": "netease_ai_gift",
+      "topic": "AIGC 礼物库筛选标准",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00022",
+          "timestamp": "12:10",
+          "text": "嗯，了解。但假设就是说我们归类了多种商品之后，我们肯定是会去生产大量的case。再从其中去挑的嘛。对。就是说你挑选这个礼物库的时候，你可能。你去判断的标准是什么样子的？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q004",
+      "scope_hint": "generic_capability",
+      "project_id": "",
+      "topic": "电商 AIGC 商品图生成策略和离线评测标准",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00026",
+          "timestamp": "14:18",
+          "text": "嗯，了解。你刚刚也提到了，你有接触过比较多电商相关的事嘛，也包括这一系列的评测的标准。那假设有一个开放性的命题，在这里我们要去用AIGC，去生产某个品类，就比如说它是服装品类。的卖家的商品图。然后你可以想一下，它的生成的策略，你觉得会是怎么样子的？以及当我们去找算法支持之后，它最后生成出来之后，我要怎么样样去评估它是一个好的标，它相应的评价体系。你可以大致讲一下。"
+        },
+        {
+          "transcript_evidence_id": "T00030",
+          "timestamp": "17:51",
+          "text": "嗯，但是你刚提到标准的话，你有提到一点，说他能不能够打动人。这个其实是一个比较模糊的说法，如果说。就是以这点为评价标准的话，你觉得可能 5 分、 3 分、 1 分，它各有什么样子的尺度吗？"
+        }
+      ]
+    },
+    {
+      "question_id": "Q005",
+      "scope_hint": "decision_or_design",
+      "project_id": "",
+      "topic": "AIGC 图片冷启动分发策略",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00033",
+          "timestamp": "20:06",
+          "text": "但假设你会怎么样子去做分层呢？比如说因为本身核心的话就是说我们要生成这些商品图，它有点类似于就是卖家去找外部的模板啊，去做一个自己的商品，核心的话就是说要去它提升它的一个整体的CTR。然后确实根据你的思路，我们内部。也会有一些。比如说我去申请做商品，我去做针对商品的封面做个性化分发的事，你可以想一下，如果基于你刚刚思路的延伸的话，它是一个大致怎么样可以去设计的策略？比如说，或者我们大家就挑一个小环节来说起。就是从冷启的阶段，你觉得什么样子的 AIGC 图需要分发给什么样子的用户？他有没有一些数据特征，或者是说本质的标签，可以去给他来去做对应的策略的匹配？作为一个冷启数据收集的阶段。"
+        }
+      ]
+    },
+    {
+      "question_id": "Q006",
+      "scope_hint": "project_specific_without_courseware",
+      "project_id": "netease_ai_gift",
+      "topic": "礼物项目 AB 实验设计与效果归因",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00037",
+          "timestamp": "23:08",
+          "text": "嗯，了解。你这边也是有很多段，说策略产品的经验嘛，我想了解一下，比如说你最有印象，或者说最有成就感，可能一个 AB 实验是什么样子的背景？你是怎么样去设计？或者说不只是设计这个环节，分析数据啊也好。就是想让你展示一下你对像分发策略这种东西的熟悉的程度。"
+        }
+      ]
+    },
+    {
+      "question_id": "Q007",
+      "scope_hint": "decision_or_design",
+      "project_id": "",
+      "topic": "离线更优的 AIGC 视频策略在线曝光下降的排查",
+      "interviewer_turns": [
+        {
+          "transcript_evidence_id": "T00043",
+          "timestamp": "28:01",
+          "text": "OK，了解。或者我抛个 case 题。就假设说我们在做 AIGC 相关的投放的实验，我发现我通过不同的策略，我去使用同样的item，在同样的时间。生成的一批video，我再去做 AB 实验的对比的时候，我发现我用更好策略，离线评价出的更好策略生成出来的video，它的曝光量级却掉了一半。如果是这种情况的话，你可能会从哪几个维度来去做排查？这一类型的影响。"
+        },
+        {
+          "transcript_evidence_id": "T00045",
+          "timestamp": "29:12",
+          "text": "对，就假设，比如说我 B 组就是我的 treatment 实验组，我用的是我离线评估更好的策略，但是我发现，我的曝光减少了， A 组的话，我线上还在生产的原有的策略，它的曝光是稳定的。其实如果对于我们换了策略，但是曝光减少这个问题的话。你觉得可能是哪些维度引起的呢？"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "project_id": "tmall_addon_purchase_distribution",
+  "project_name": "顺手买一件爆品分销链路打通",
+  "business_background": [
+    {
+      "fact": "项目是团队季度OKR“天猫超市日均总订单800万提升至840万”的拆解子项；顺买属于未商业化的免费公域增量渠道。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00004", "47C-TMALL-ADDON-C00005"]
+    }
+  ],
+  "core_problem": [
+    {
+      "fact": "猫超此前未接入顺买；商品只有满足淘宝站内全网最低价才可通过准召并获得曝光。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00006", "47C-TMALL-ADDON-C00016"]
+    }
+  ],
+  "solution": [
+    {
+      "fact": "新增商品报入前查询最低券后价、按最低价减0.01元定价并校验成本；存量商品每2小时及收到拦截信号时调价，低于成本则剔除。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00032", "47C-TMALL-ADDON-C00036", "47C-TMALL-ADDON-C00037", "47C-TMALL-ADDON-C00038", "47C-TMALL-ADDON-C00039", "47C-TMALL-ADDON-C00045", "47C-TMALL-ADDON-C00046", "47C-TMALL-ADDON-C00050"]
+    }
+  ],
+  "ownership_boundaries": [
+    {
+      "fact": "该需求来源于团队OKR；实习同学主负责顺买接入和商品导入，产品owner负责需求拆解、价格规则、PRD、跨团队协同、项目管控和复盘。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00004", "47C-TMALL-ADDON-C00007", "47C-TMALL-ADDON-C00077-R002"]
+    },
+    {
+      "fact": "价格保护机制的成本底线和每日调价次数是在与mentor多次沟通后形成；工程依赖猫超后端、价格中台、顺买产品/后端和测试，不是算法推荐项目。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00077-R003", "47C-TMALL-ADDON-C00077-R004", "47C-TMALL-ADDON-C00077-R005", "47C-TMALL-ADDON-C00077-R006", "47C-TMALL-ADDON-C00082"]
+    }
+  ],
+  "result_metrics": [
+    {
+      "fact": "2000商品形成日均0.29亿曝光、0.24%转化率和6.96万顺买渠道订单；猫超全渠道同期净增9万，二者口径不能混用。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00069", "47C-TMALL-ADDON-C00072"]
+    }
+  ],
+  "ambiguities": [
+    {
+      "fact": "课件同时出现“实验半个月”和“第3/4周”的节奏表述，不能据此判候选人时间错误。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00062", "47C-TMALL-ADDON-C00063", "47C-TMALL-ADDON-C00065", "47C-TMALL-ADDON-C00068"]
+    }
+  ]
+}

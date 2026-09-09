@@ -1,0 +1,12 @@
+{
+  "project_id": "bytedance_ai_outbound_script_template",
+  "facts": {
+    "problem": "中小广告主人工逐条筛选线索，筛选成本高、跟进不及时，高意向线索易流失；通用话术也不能匹配行业差异。",
+    "flow": "拨号外呼、固定开场、LLM意图识别、RAG检索、LLM生成应答、TTS回复；通话结束后标注高/中/低意向，人工优先跟进高/中意向，未接通最多重呼3次。",
+    "role_boundary": "产品参与意图识别、输入输出和评价标准、测试集/RAG效果验证及跨团队推进；AI Lab和技术团队实现模型、向量化和工程工作流。",
+    "evaluation": "测试集来自真实对话，分层覆盖高/中/低意向、明确拒绝、价格异议和咨询问题；准确率上线门槛90%，召回率上线门槛70%。",
+    "experiment": "2000家中小广告主按1:1分组，15天；保证行业、规模、日均线索量和原转化效率无显著差异。实验组线索清洗覆盖90.2%，应答话术准确率90%，高意向线索流失率8.5%，对照组40.2%。",
+    "implementation_context": "依赖内部TTS、ASR、NLU、呼叫线路、CRM和数据链路；课件没有明确记录‘为何不用Coze’的历史决策。"
+  },
+  "evidence_ids": ["47B-BYTE-OUTBOUND-C00005", "47B-BYTE-OUTBOUND-C00015", "47B-BYTE-OUTBOUND-C00017", "47B-BYTE-OUTBOUND-C00023", "47B-BYTE-OUTBOUND-C00035", "47B-BYTE-OUTBOUND-C00036", "47B-BYTE-OUTBOUND-C00052", "47B-BYTE-OUTBOUND-C00108", "47B-BYTE-OUTBOUND-C00109", "47B-BYTE-OUTBOUND-C00117", "47B-BYTE-OUTBOUND-C00122", "47B-BYTE-OUTBOUND-C00130", "47B-BYTE-OUTBOUND-C00135", "47B-BYTE-OUTBOUND-C00159", "47B-BYTE-OUTBOUND-C00164-R002", "47B-BYTE-OUTBOUND-C00164-R007"]
+}

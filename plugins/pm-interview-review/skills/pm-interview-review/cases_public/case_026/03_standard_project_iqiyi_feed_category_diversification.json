@@ -1,0 +1,11 @@
+{
+  "project_id": "iqiyi_feed_category_diversification",
+  "project_name": "首页 Feed 品类打散",
+  "source_documents": [{"path": "[local source redacted]"}],
+  "facts": {
+    "problem": {"value": "相邻10节目平均品类数1.2，68%窗口仅一个品类；单品类窗口播转50.8%，两品类51.3%。", "evidence_ids": ["IQYFEED46-C00076-R002", "IQYFEED46-C00076-R003"]},
+    "strategy": {"value": "不是全量打散。按品类和既有圈层选择有多品类需求的目标人群；相邻10个节目仅一个品类时，从11-20位选择原排序最高的其他品类移至第10位，无其他品类则不生效。", "evidence_ids": ["IQYFEED46-C00096", "IQYFEED46-C00099", "IQYFEED46-C00104", "IQYFEED46-C00105", "IQYFEED46-C00107", "IQYFEED46-C00108"]},
+    "metric": {"value": "直接结果包括首页播转率、相邻10节目平均曝光品类数和首页人均消费品类数；播转是从曝光到播放，不是会员充值转化。单UV会员收入属于业务收入概念，课件没有给本策略对应的收入增量。", "evidence_ids": ["IQYFEED46-C00118", "IQYFEED46-C00119", "IQYFEED46-C00120", "IQYFEED46-C00121", "IQYFEED46-C00019", "IQYFEED46-C00020"]},
+    "experiment_and_role": {"value": "目标人群做50%实验/50%对照，一周；PM负责分析、策略和PRD、实验回收，算法开发，QA测试。", "evidence_ids": ["IQYFEED46-C00111", "IQYFEED46-C00113", "IQYFEED46-C00114", "IQYFEED46-C00125-R002", "IQYFEED46-C00125-R004", "IQYFEED46-C00125-R005"]}
+  }
+}

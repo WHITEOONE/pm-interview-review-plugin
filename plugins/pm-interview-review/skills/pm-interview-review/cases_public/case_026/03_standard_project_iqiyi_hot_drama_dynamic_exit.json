@@ -1,0 +1,11 @@
+{
+  "project_id": "iqiyi_hot_drama_dynamic_exit",
+  "project_name": "大剧上线的曝光动态退场策略",
+  "source_documents": [{"path": "[local source redacted]"}],
+  "facts": {
+    "problem": {"value": "运营固定定坑时长导致表现已下降的大剧继续占用首位流量。", "evidence_ids": ["IQYDRAMA46-C00065", "IQYDRAMA46-C00095"]},
+    "mechanism": {"value": "冷启动前7天策略不生效；X为当前曝光次数新增播放用户播转低于上一次曝光次数，Y为其他节目单PUV收入高于本剧，N=min(X,Y)。当用户对该剧累计曝光≥N且未点击时，停止对该用户首位定坑曝光。", "evidence_ids": ["IQYDRAMA46-C00105", "IQYDRAMA46-C00106", "IQYDRAMA46-C00107", "IQYDRAMA46-C00111", "IQYDRAMA46-C00112"]},
+    "experiment_and_result": {"value": "实验桶为算法定坑位1加动态退场，对照桶为运营手动定坑；A剧对照7天下线，实验按38次曝光退场，正片播转率+0.84%，单UV引导收入+0.75%。", "evidence_ids": ["IQYDRAMA46-C00115", "IQYDRAMA46-C00123", "IQYDRAMA46-C00125"]},
+    "boundary": {"value": "用户-节目类型分级退场是后续方案，不得与一期机制混同。", "evidence_ids": ["IQYDRAMA46-C00141", "IQYDRAMA46-C00142", "IQYDRAMA46-C00147"]}
+  }
+}

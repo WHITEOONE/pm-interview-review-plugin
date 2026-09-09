@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_027",
+  "mining_prompt_version": "v001",
+  "generated_from": {
+    "qa_items_path": "cases/case_027/04_qa_items.json",
+    "course_selection_path": "cases/case_027/02_course_selection.json",
+    "project_fact_paths": [
+      "cases/case_027/03_standard_project_baidu_map_poi_label_taxonomy.json",
+      "cases/case_027/03_standard_project_baidu_map_llm_intent_optimization.json"
+    ]
+  },
+  "candidate_chains": [
+    {
+      "chain_id": "IQC-case_027-001",
+      "project_id": "baidu_map_poi_label_taxonomy",
+      "source_question_ids": ["Q002"],
+      "source_transcript_evidence_ids": ["T00013", "T00015"],
+      "direction": {
+        "primary_direction": "search_recommendation",
+        "secondary_directions": [],
+        "scenario_tags": ["POI标签", "Query约束", "召回机制"],
+        "direction_confidence": "high",
+        "basis": "面试官从对象定义继续追问标签与召回的实际关系。"
+      },
+      "main_question": "POI标签具体指什么？和项目的关系是什么？",
+      "follow_up_path": ["标签是POI卡片还是结构化字段？", "位置约束和属性标签如何区分？", "标签为何影响召回？"],
+      "trigger_condition": "候选人只描述搜索结果卡片或罗列名词，未说明标签在召回链路中的作用。",
+      "interviewer_intent": "验证候选人是否理解搜索实体、结构化字段与Query约束的系统关系。",
+      "evidence_sought": ["标签字段举例", "Query字段", "召回匹配关系", "缺失或错配Case"],
+      "stop_condition": "能清楚区分POI、标签和Query约束，并说明标签缺失的召回后果。",
+      "domain_modules": ["搜索召回", "实体标签", "系统边界"],
+      "genericity": "direction_specific",
+      "candidate_strategy_title": "从POI标签定义下钻到Query约束和召回关系",
+      "intent_confidence": "high",
+      "bank_status": "candidate",
+      "teacher_review_required": true,
+      "notes": ""
+    },
+    {
+      "chain_id": "IQC-case_027-002",
+      "project_id": "baidu_map_llm_intent_optimization",
+      "source_question_ids": ["Q003"],
+      "source_transcript_evidence_ids": ["T00017", "T00019", "T00025", "T00033", "T00035"],
+      "direction": {
+        "primary_direction": "ai_product",
+        "secondary_directions": ["search_recommendation"],
+        "scenario_tags": ["意图解析", "结构化输出", "模型边界"],
+        "direction_confidence": "high",
+        "basis": "面试官由算法优化逐层追问用户最终看到什么、模型是否直接召回及中间链路。"
+      },
+      "main_question": "算法优化具体做什么？模型是否直接召回POI？",
+      "follow_up_path": ["最终结果是什么？", "模型理解什么字段？", "模型输出后由谁召回？", "Prompt训练的对象是什么？"],
+      "trigger_condition": "候选人把模型能力描述为泛化能力，未说明输入输出和后续模块。",
+      "interviewer_intent": "验证是否理解模型责任层、系统集成边界和产品/算法分工。",
+      "evidence_sought": ["模型输入", "结构化输出", "召回模块", "实现与评测职责"],
+      "stop_condition": "能按输入、解析、召回、排序和呈现的顺序说明系统。",
+      "domain_modules": ["AI产品化", "搜索理解", "系统设计"],
+      "genericity": "generalizable",
+      "candidate_strategy_title": "从模型能力追问到输入输出、召回和职责边界",
+      "intent_confidence": "high",
+      "bank_status": "candidate",
+      "teacher_review_required": true,
+      "notes": ""
+    },
+    {
+      "chain_id": "IQC-case_027-003",
+      "project_id": "baidu_map_poi_label_taxonomy",
+      "source_question_ids": ["Q004"],
+      "source_transcript_evidence_ids": ["T00040", "T00042", "T00044", "T00048", "T00050", "T00052"],
+      "direction": {
+        "primary_direction": "search_recommendation",
+        "secondary_directions": ["generic_product"],
+        "scenario_tags": ["根因定位", "标签分类", "召回错配"],
+        "direction_confidence": "high",
+        "basis": "面试官不断将“结果错配”拆回责任层、错误字段和现有分类。"
+      },
+      "main_question": "错配是算法问题还是标签问题？哪个字段或分类出了问题？",
+      "follow_up_path": ["最终结果错能否直接归因标签？", "标签错具体错在哪个字段？", "现有分类和缺失分类分别是什么？"],
+      "trigger_condition": "候选人用单一结果直接归因，且不能说明排查顺序。",
+      "interviewer_intent": "验证根因判断是否能区分意图、标签、召回和排序层。",
+      "evidence_sought": ["归因决策树", "标签层级", "反例", "责任团队"],
+      "stop_condition": "能说明何时归因标签、何时继续排查召回或排序。",
+      "domain_modules": ["根因分析", "搜索召回", "标签体系"],
+      "genericity": "direction_specific",
+      "candidate_strategy_title": "从错配结果下钻到责任层、字段和标签分类",
+      "intent_confidence": "high",
+      "bank_status": "candidate",
+      "teacher_review_required": true,
+      "notes": ""
+    },
+    {
+      "chain_id": "IQC-case_027-004",
+      "project_id": "baidu_map_llm_intent_optimization",
+      "source_question_ids": ["Q005"],
+      "source_transcript_evidence_ids": ["T00058", "T00062", "T00064"],
+      "direction": {
+        "primary_direction": "generic_product",
+        "secondary_directions": ["ai_product"],
+        "scenario_tags": ["个人贡献", "评测", "职责边界"],
+        "direction_confidence": "high",
+        "basis": "面试官从是否独立完成继续追问具体工作，并质疑评测工作的产品属性。"
+      },
+      "main_question": "哪些工作由你具体完成？评测工作为什么体现产品价值？",
+      "follow_up_path": ["是否独立完成？", "列举具体动作？", "评测和运营如何区分？"],
+      "trigger_condition": "候选人先讲团队项目或笼统的数据工作，未说个人交付。",
+      "interviewer_intent": "区分候选人的问题定义、规则/需求产出、评测标准和其他角色的执行边界。",
+      "evidence_sought": ["个人产出", "协作角色", "评测标准", "推进或复盘动作"],
+      "stop_condition": "能说明自己如何把问题Case转成可落地和可验证的产品工作。",
+      "domain_modules": ["职责边界", "AI评测", "需求推进"],
+      "genericity": "generalizable",
+      "candidate_strategy_title": "从评测工作追问到个人产品贡献和协作边界",
+      "intent_confidence": "high",
+      "bank_status": "candidate",
+      "teacher_review_required": true,
+      "notes": ""
+    },
+    {
+      "chain_id": "IQC-case_027-005",
+      "project_id": null,
+      "source_question_ids": ["Q006", "Q007"],
+      "source_transcript_evidence_ids": ["T00066", "T00068", "T00070", "T00072", "T00074"],
+      "direction": {
+        "primary_direction": "generic_product",
+        "secondary_directions": ["ai_product"],
+        "scenario_tags": ["AI认知", "产品方法", "C端B端"],
+        "direction_confidence": "medium",
+        "basis": "面试官由AI实际认知和岗位方向追问候选人是否具备可迁移的产品方法。"
+      },
+      "main_question": "你如何理解AI在实际产品中的使用？C端和B端需求有什么区别？",
+      "follow_up_path": ["能否给出真实项目边界？", "AI是否替代产品分析？", "目标产品类型的用户和决策链差异是什么？"],
+      "trigger_condition": "候选人用泛化工具感受或“需求模糊/明确”标签替代产品方法。",
+      "interviewer_intent": "验证候选人的产品判断主体性和业务类型理解。",
+      "evidence_sought": ["AI适用边界", "验证方法", "产品经理责任", "用户/决策/交付差异"],
+      "stop_condition": "能将真实经历转化为可迁移的方法，而非泛泛的行业偏好。",
+      "domain_modules": ["AI产品判断", "产品基本功", "岗位匹配"],
+      "genericity": "generalizable",
+      "candidate_strategy_title": "从AI工具观和业务偏好追问到产品判断与用户决策链",
+      "intent_confidence": "medium",
+      "bank_status": "candidate",
+      "teacher_review_required": true,
+      "notes": ""
+    }
+  ],
+  "non_extractable_reasons": []
+}

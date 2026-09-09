@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_037",
+  "project_id": "jd_ai_technician_qa",
+  "business_background": {
+    "statement": "京东养车连接线上购买、线下门店施工和过程透明化服务；技师是将工单转成实际服务的关键履约角色。",
+    "evidence_ids": ["JDQA-C00005", "JDQA-C00006", "JDQA-C00020", "JDQA-C00023"]
+  },
+  "team_goal_and_metric_chain": {
+    "north_star": "老店同店比，核心过程是提升单门店 GMV。",
+    "metric_definition": "老店同店比 =（统计周期内同批老店 GMV - 上年同期同批老店 GMV）/上年同期同批老店 GMV。",
+    "mechanism": "门店 GMV 可拆为在岗认证技师人数 × 单技师有效工时 × 单笔工单施工效率 × 平均单笔工单 GMV；施工效率改善通过更多完工单间接影响 GMV。",
+    "evidence_ids": ["JDQA-C00034", "JDQA-C00035", "JDQA-C00037", "JDQA-C00038"]
+  },
+  "problem_evidence": {
+    "metric": "平均工单施工效率为 0.67，定义为工单平均标准工时除以完单时间减开单时间。",
+    "research": "使用 3500+ 门店、2 万+技师近 6 个月工单数据，并结合驻店观察、技师访谈、技术专家和门店店长研讨、5000+有效问卷。",
+    "key_causes": ["查资料、问人、等方案、判断故障等非施工动作占用时间", "新人上手慢、技师能力差异大", "新能源知识和安全规范不足", "专家大量处理重复、简单咨询且支持不及时"],
+    "evidence_ids": ["JDQA-C00062", "JDQA-C00063", "JDQA-C00064", "JDQA-C00066", "JDQA-C00067", "JDQA-C00068", "JDQA-C00069", "JDQA-C00077", "JDQA-C00088", "JDQA-C00105", "JDQA-C00106"]
+  },
+  "product_boundary": {
+    "input": "技师关于故障、SOP、新能源、车型参数、系统操作、规则活动和沟通话术等提问。",
+    "flow": "输入 -> 意图识别 -> 场景路由 -> RAG 知识库检索 -> 生成 -> 高危安全校验 -> 结果输出 -> Badcase 反馈；意图优化阶段对信息缺失问题先追问补齐。",
+    "output": "标准化维修或操作指引、可能原因、排查步骤和安全提醒；高危或复杂故障不做终极判定，必要时转技术专家。",
+    "initial_release_boundary": "初期已完成意图识别、8 大类知识库、单轮问答、高危拦截和基础监控；多轮追问、面向初级技师的知识字段和输出模板属于后续优化。",
+    "evidence_ids": ["JDQA-C00254", "JDQA-C00255", "JDQA-C00256", "JDQA-C00310", "JDQA-C00311", "JDQA-C00334", "JDQA-C00335", "JDINTENT-C00009", "JDINTENT-C00031", "JDINTENT-C00044", "JDINTENT-C00053"]
+  },
+  "roles": {
+    "product": "梳理场景、标签树、意图规则、正负例及评测标准，定义输出规则、流程、字段和验收要求，协同运营、算法、研发与测试推进。",
+    "algorithm": "实现意图理解、知识库与模型效果优化。",
+    "operations": "提供场景和门店反馈，配合样本标注、落地推广与使用反馈收集。",
+    "evidence_ids": ["JDQA-C00032-R002", "JDQA-C00032-R004", "JDQA-C00032-R006", "JDQA-C00162", "JDQA-C00163", "JDQA-C00167", "JDQA-C00172", "JDQA-C00174"]
+  },
+  "validation_and_results": {
+    "pre_launch": "用标准、口语、模糊、高危、无关等 50 个测试用例进行 3 轮 Prompt 与知识迭代，核心场景回答准确率达到 92%，作为进入 MVP 开发的技术可行性验证。",
+    "online_experiment": "北京 100 家同等级、同规模、同技师配置成熟门店，50 家实验组与 50 家对照组，周期 2 周；课件记录实验组单工单平均耗时 1.2 小时、对照组 1.8 小时，技师日均接单 6.8 单、对照组 5.2 单。",
+    "quality_gate": "意图优化的离线验收包括信息缺失识别率、追问触发准确率、知识召回率、知识点准确率等，线上再以有用率、解决率、转人工率和高危错误熔断监控。",
+    "evidence_ids": ["JDQA-C00134", "JDQA-C00135", "JDQA-C00302", "JDQA-C00303", "JDINTENT-C00079", "JDINTENT-C00080", "JDINTENT-C00082", "JDINTENT-C00084"]
+  },
+  "ambiguities": [
+    {
+      "topic": "效率单位",
+      "detail": "课件将施工效率写为 0.67，并给出标准工时/实际耗时定义；面试表达中不应写成 0.67%，应说明其为比例以及实际含义。",
+      "evidence_ids": ["JDQA-C00062", "JDQA-C00068"]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "project_id": "tmall_addon_purchase_distribution",
+  "project_name": "顺手买一件爆品分销链路打通",
+  "reused_from_case": "case_004",
+  "source_documents": [
+    {
+      "path": "[local source redacted]",
+      "sha256": "ea16ee72d518d9e09430ab18086eb18684c603df444d27897abe7e648982f479"
+    }
+  ],
+  "business_background": [
+    {
+      "fact": "猫超团队季度OKR是将日均总订单从800万提升至840万；公域营销贡献大盘订单15%，顺手买一件是尚未商业化的免费增量营销入口。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00004", "47C-TMALL-ADDON-C00005"],
+      "confidence": "high"
+    },
+    {
+      "fact": "猫超此前未接入顺买，顺买对商品设置淘宝站内全网最低价的准召硬过滤规则；不满足时不会获得曝光。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00012", "47C-TMALL-ADDON-C00016"],
+      "confidence": "high"
+    }
+  ],
+  "full_business_flow": [
+    {
+      "step": "按近30天销量、好评率、类目和价格竞争力筛选爆品，最多报入2000个商品。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00029", "47C-TMALL-ADDON-C00030"]
+    },
+    {
+      "step": "新增商品先查询淘宝站内最低券后到手价，设为最低价减0.01元；若低于成本价则剔除，查询失败进入待处理队列。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00036", "47C-TMALL-ADDON-C00041"]
+    },
+    {
+      "step": "已报入商品每2小时查询一次，或收到顺买价格非最低拦截信号后触发调价；调价不低于成本价，且最多3次/日。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00045", "47C-TMALL-ADDON-C00052"]
+    },
+    {
+      "step": "顺买团队负责推荐分发和渠道规则，猫超产品负责商品接入、价格规则、PRD、协同与复盘。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00077-R002", "47C-TMALL-ADDON-C00077-R005"]
+    }
+  ],
+  "metrics": [
+    {
+      "fact": "第4周2000商品底池，日均曝光0.29亿、曝光成交转化率0.24%、顺买渠道日均订单6.96万。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00068", "47C-TMALL-ADDON-C00069"],
+      "confidence": "high"
+    },
+    {
+      "fact": "课件还记录全渠道有效订单从810万/日到819万/日的同期净变化；无用户分流，只能作为渠道接入后的趋势和链路验证，不能单凭同期变化严格证明全部订单均为纯增量。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00071", "47C-TMALL-ADDON-C00072"],
+      "confidence": "medium"
+    }
+  ],
+  "ownership_boundaries": [
+    {
+      "role": "产品实习生",
+      "boundary": "参与顺买渠道接入、商品导入、最低价规则、PRD、跨团队评审与推进；不负责顺买对具体用户的推荐排序。",
+      "course_evidence_ids": ["47C-TMALL-ADDON-C00007", "47C-TMALL-ADDON-C00077-R002", "47C-TMALL-ADDON-C00077-R005"]
+    }
+  ],
+  "ambiguities": [
+    "课件同时写“半个月实验”和第3、4周放量，实验周期口径不统一。",
+    "课件将6.96万顺买渠道订单与全渠道同期净增9万描述为高度匹配，但没有用户分流；严格因果归因需要保留边界。"
+  ],
+  "not_covered": [
+    "候选人实际使用的AI工具、提示词、HTML原型和验证过程。",
+    "候选人实际独立负责的具体模块和工作量。"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "project_id": "douyin_brand_zone_star_search",
+  "facts": {
+    "team_goal": "年单战役在一个半月内完成次年全年收入的60%~80%；兼顾客户投放效果和平台利润。",
+    "problem": "原有样式固化，60%的客户CTR低于15%；大盘ROI约3，部分核心客户低于2。",
+    "solution": "展示层接入达人测评视频、店铺和直播承接；策略层按计划ID配置PV补量与GMV补量，对问题订单以门槛、ROI校验、自动关停和人工例外进行治理。",
+    "metric_definitions": "CTR=点击/曝光；ROI=品专GMV/成本；利润率=净利润/成本。",
+    "experiment": "样式实验CTR为25.86%，对照17.27%。补量实验比较PV倾斜100%/75%、GMV倾斜100%/75%及均衡策略；PV权重越高CTR越高、ROI越低，GMV权重越高则相反。线上50%策略使ROI由4.66升至5.79，扣除27万元平台利润消耗后为5.59，较4.66提升20%。",
+    "result_boundary": "约1.1亿元是后续增收；20%是最终ROI相对增幅，不是毛利或净利润增幅。",
+    "role_boundary": "PM负责需求调研、策略规则/准入、评审、埋点验收和效果复盘；算法负责模型及分桶策略实现，研发负责系统实现，销售和运营提供客户反馈并处理例外。"
+  },
+  "financial_ledger": [
+    {"item": "年单广告收入", "payer": "广告主", "payee": "平台", "financial_role": "platform_revenue", "metric_definition": "年单售卖收入", "time_window": "年单战役及后续投放", "source_type": "course_fact"},
+    {"item": "补量策略的平台利润消耗", "payer": "平台", "payee": "流量/商业化机会成本", "financial_role": "project_cost", "metric_definition": "线上策略计算中扣除27万元后折算最终ROI", "time_window": "线上50%策略测试", "source_type": "course_fact"},
+    {"item": "后续增收", "payer": "广告主", "payee": "平台", "financial_role": "platform_revenue", "metric_definition": "样式与效果提升后的后续增收约1.1亿元；不能与实验GMV或ROI重复相加", "time_window": "后续投放", "source_type": "course_fact"}
+  ],
+  "evidence_ids": ["48B-STAR-C00055", "48B-STAR-C00071", "48B-STAR-C00087", "48B-STAR-C00107", "48B-STAR-C00115", "48B-STAR-C00123"]
+}

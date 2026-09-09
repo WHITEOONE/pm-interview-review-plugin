@@ -1,0 +1,8 @@
+{
+  "project_id": "meituan_powerbank_replenishment_workbench",
+  "business_goal": "提升点位健康度、保障GTV并降低运营补宝任务处理成本。",
+  "baseline_and_problem": [{"fact": "空仓率口径为机柜无宝可借时长/营业总时长，校准基线1.0%；高优先点位补宝及时率65%；单任务处理3-4小时。", "evidence": "47A_MT_BAOBU-C00062-C00072"}, {"fact": "原流程需跨多个运力平台复制录入，任务、成本和状态分散，路线与运力依赖人工经验。", "evidence": "47A_MT_BAOBU-C00080-C00090"}],
+  "solution": [{"fact": "地图工作台自动标记高优点位；优先级=流水50%+缺宝时长30%+时段20%，运营可手动调整。", "evidence": "47A_MT_BAOBU-C00104-C00135"}, {"fact": "路线采用距离和成本双目标，合并同一区域多点；工作台支持批量下单、状态同步、进度追踪与成本对账。", "evidence": "47A_MT_BAOBU-C00139-C00168"}],
+  "experiment_and_result": [{"fact": "两周、实验/对照各500随机点位；高优点位及时率65%→70%，空仓率1.0%→0.8%，处理时长3-4小时→1小时内。", "evidence": "47A_MT_BAOBU-C00171-C00175"}],
+  "stage_note": "商分价值测算中的空仓率1%→0.4%、挽回约6% GTV损失属于预测测算；不得作为实测上线结果。"
+}

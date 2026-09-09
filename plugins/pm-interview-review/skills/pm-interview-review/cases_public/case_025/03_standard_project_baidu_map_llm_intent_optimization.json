@@ -1,0 +1,13 @@
+{
+  "project_id": "baidu_map_llm_intent_optimization",
+  "cache_reused_from": "cases/case_024/03_standard_project_baidu_map_llm_intent_optimization.json",
+  "source_document_sha256": "7b429329095b54e50d493ef3a7fbda577652043dd3468b1b40167cfbac114ec8",
+  "facts": {
+    "project_order": "POI 标签体系完善在第3—7周，意图理解优化在第8—12周；同一背景下的两个独立项目。",
+    "quality_evaluation": "从四行业低 CTR 高曝光 Query 中每行业抽75条、共300条；评价每条 Query 的 Top5 POI，以 G/S/B 评估相关性。评估团队主执行，PM处理边界 Case。",
+    "ai_lifecycle": "前置验证→Prompt撰写→200条固定样本分类型效果评测→低于85%类别的Badcase迭代回归→两城10%灰度→AB实验。",
+    "experiment": "前两周10%灰度，后两周扩至50%对照；意图准确率78%→91%、召回相关率71%→83%、CTR 2.30%→3.20%、ECPM提升18%、换Query率21%→13%。",
+    "role_boundary": "PM负责问题分析、字段规范、Prompt方案及评测推进；评估团队参与评测；算法和工程负责模型及链路接入。标签项目中，POI运营和工程分别承担标签核查、数据同步等工作。"
+  },
+  "evidence_ids": ["BAIDU46-C00003-R003", "BAIDU46-C00003-R004", "BAIDU46-C00119", "BAIDU46-C00121", "BAIDU46-C00122", "BAIDU46-C00226", "BAIDU46-C00228", "BAIDU46-C00229", "BAIDU46-C00231", "BAIDU46-C00233-R003", "BAIDU46-C00236-R006", "BAIDU46-C00236-R007", "BAIDU46-C00236-R008"]
+}

@@ -1,0 +1,14 @@
+{
+  "project_id": "kuaishou_new_user_search_conversion",
+  "reused_from": "cases/case_019/03_standard_project_kuaishou_new_user_search_conversion.json",
+  "facts": {
+    "project_goal": "提升近30天购买0单新用户的搜索成交，带动搜索整体GMV及订单。",
+    "problem": "新用户搜索PV占60%、GMV占10%，CTR为3%，低于其他用户5.1%；CVR为4.6%，与其他用户接近。",
+    "diagnosis": "新用户CTR-cali为30%；有广告交易信号的用户约占40%，其CTR-cali为36.67%，是主要优化人群。",
+    "solution": "模型增加ADX特征；新增ADX召回；仅对ADX召回商品将效率分加权至原值120%，相关性、效率、质量的排序优先级不变。",
+    "feasibility": "搜索新用户600万、ADX用户650万、重合550万，用户覆盖92%；用户乘类目覆盖85%。",
+    "experiment": "50/50观察一周。新用户CTR从3%到4.2%、GMV从200万到230万；新用户CTR-cali从30%降至5.5%，有广告交易信号用户的CTR-cali从36.67%降至7.5%。",
+    "boundary": "新用户定义为近30天购买0单，不等于没有搜索或站内行为。"
+  },
+  "evidence_ids": ["47B-KS-NEWUSER-C00006", "47B-KS-NEWUSER-C00014-R002", "47B-KS-NEWUSER-C00017", "47B-KS-NEWUSER-C00041-R002", "47B-KS-NEWUSER-C00064", "47B-KS-NEWUSER-C00072", "47B-KS-NEWUSER-C00077-R003", "47B-KS-NEWUSER-C00077-R006", "47B-KS-NEWUSER-C00086-R002", "47B-KS-NEWUSER-C00086-R003", "47B-KS-NEWUSER-C00086-R004", "47B-KS-NEWUSER-C00092-R003", "47B-KS-NEWUSER-C00092-R004", "47B-KS-NEWUSER-C00094-R003", "47B-KS-NEWUSER-C00094-R004"]
+}
