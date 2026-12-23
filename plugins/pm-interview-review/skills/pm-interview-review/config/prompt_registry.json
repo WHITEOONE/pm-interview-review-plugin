@@ -1,5 +1,13 @@
 {
   "schema_version": "1.0",
+  "active_release": {
+    "release_id": "v027_execution_integrity_v002",
+    "architecture": "single_agent",
+    "activation_status": "active_user_confirmed",
+    "workflow_path": "releases/execution_integrity_v002/SKILL.md",
+    "entrypoint": "releases/execution_integrity_v002/pipeline.py",
+    "manifest_path": "releases/execution_integrity_v002/manifest.json"
+  },
   "active_versions": {
     "course_locator": {
       "version": "v002",
@@ -10,12 +18,16 @@
       "path": "prompts/02_project_rebuild.md"
     },
     "qa_split": {
-      "version": "v002",
-      "path": "prompts/03_qa_split_v002.md"
+      "version": "v003",
+      "path": "releases/execution_integrity_v002/03_qa_split_v003.md",
+      "variant": "execution_integrity_v002",
+      "snapshot_type": "full"
     },
     "question_package": {
-      "version": "v001",
-      "path": "prompts/03a_question_package_v001.md"
+      "version": "v002",
+      "path": "releases/execution_integrity_v002/03a_question_package_v002.md",
+      "variant": "execution_integrity_v002",
+      "snapshot_type": "full"
     },
     "student_narrative": {
       "version": "v001",
@@ -23,540 +35,44 @@
     },
     "interview_analysis": {
       "version": "v027",
-      "path": "prompts/05_interview_analysis_v027.md",
+      "variant": "evidence_balance_v002",
+      "path": "releases/execution_integrity_v002/analysis.md",
       "snapshot_type": "full"
     },
     "answer_spec": {
-      "version": "v006",
-      "path": "prompts/05a_answer_spec_v006.md"
+      "version": "v007",
+      "variant": "evidence_balance_v002",
+      "path": "releases/execution_integrity_v002/answer_spec.md",
+      "snapshot_type": "full"
     },
     "dialogue_context": {
-      "version": "v001",
-      "path": "prompts/05a_dialogue_context_v001.md"
+      "version": "v003",
+      "path": "releases/execution_integrity_v002/05a_dialogue_context_v003.md",
+      "variant": "execution_integrity_v002",
+      "snapshot_type": "full"
     },
     "reference_answer": {
-      "version": "v007",
-      "path": "prompts/05b_reference_answer_v007.md"
+      "version": "v008",
+      "variant": "evidence_balance_v002",
+      "path": "releases/execution_integrity_v002/reference_answer.md",
+      "snapshot_type": "full"
     },
     "interviewer_logic_mining": {
       "version": "v002",
       "path": "prompts/07_interviewer_logic_mining_v002.md"
     },
     "validator": {
-      "version": "v008",
-      "path": "prompts/06_validator_v008.md"
-    }
-  },
-  "activation_policy": "新版本必须经过同一冻结输入的回归对比和用户确认后才能设为active。",
-  "structural_change_policy": {
-    "rule": "新增、删除或改写工作流节点、脚本、数据合同或校验门时，先作为候选结构实现；未通过验证和用户确认前，不得修改 active_versions、覆盖现有运行脚本或改变正式工作流。",
-    "required_validation": [
-      "冻结案例上的定向正例与反例",
-      "至少一个未参与调优的异质案例回放",
-      "候选人隔离、事实边界和既有发布门回归",
-      "纯结构迁移时的旧新输出等价性检查",
-      "用户确认后才切换正式注册表"
-    ]
-  },
-  "candidate_structures": [
-    {
-      "version": "private_correction_boundary_v001",
-      "path": "candidates/private_correction_boundary_v001.md",
-      "status": "awaiting_v028_replay",
-      "purpose": "将历史纠正台账从正常面试分析的运行时输入改为仅在迭代时使用的私有失效证据；不新增平行规则流程。",
-      "activation_requires": [
-        "V28 在不读取纠正台账时的目标案例回放",
-        "异质案例回放与既有质量门回归",
-        "用户确认"
-      ]
-    }
-  ],
-  "pending_confirmation": {
-    "v024_response_artifact_contract": {
-      "status": "superseded_by_v025",
-      "purpose": "以回答成品而非表面关键词判断候选人是否把能力名词转成可实施方案。",
-      "components": {
-        "interview_analysis": "v024",
-        "answer_spec": "v003",
-        "reference_answer": "v004",
-        "validator": "v005"
-      },
-      "activation_requires": [
-        "定向反例与正例回放",
-        "异质案例回放",
-        "用户确认"
-      ]
+      "version": "v009",
+      "variant": "execution_integrity_v002",
+      "path": "releases/execution_integrity_v002/validator.md",
+      "snapshot_type": "full"
     },
-    "v026_open_question_and_echo_isolation": {
-      "status": "awaiting_target_and_heterogeneous_replay",
-      "purpose": "开放题先构建候选人无关的推理闭环，并以独立输入投影、语义回声门和盲审阻断候选人回答对参考答案的锚定。",
-      "components": {
-        "interview_analysis": "v026",
-        "answer_spec": "v005",
-        "reference_answer": "v006",
-        "validator": "v007"
-      },
-      "activation_requires": [
-        "开放题定向反例与正例回放",
-        "候选人语义锚点回声反例回放",
-        "异质逐字稿回放",
-        "用户确认"
-      ]
-    },
-    "v027_dialogue_context_and_intent_continuity": {
-      "status": "activated_by_user_confirmation",
-      "purpose": "在不向参考回答泄露候选人原话的前提下，提取并校验中性追问语境，使答题合同同时覆盖题面和对话中的真实验证重点。",
-      "components": {
-        "dialogue_context": "v001",
-        "interview_analysis": "v027",
-        "answer_spec": "v006",
-        "reference_answer": "v007",
-        "validator": "v008"
-      },
-      "activation_requires": [
-        "追问语境定向正反例回放",
-        "候选人语义锚点回声反例回放",
-        "异质逐字稿回放",
-        "用户确认"
-      ]
-    },
-    "v028_private_rule_consolidation": {
-      "status": "awaiting_target_and_heterogeneous_replay",
-      "purpose": "以同一候选链将私有纠正台账移出运行时输入，并把经审计的通用判断传递到诊断、答题卡和盲审；不改变正式工作流。",
-      "manifest_path": "candidates/v028_private_rule_consolidation_manifest.json",
-      "components": {
-        "interview_analysis": "v028",
-        "answer_spec": "v007",
-        "dialogue_context": "v001",
-        "reference_answer": "v008",
-        "validator": "v009"
-      },
-      "activation_requires": [
-        "目标冻结案例在不读取纠正台账时的定向回放",
-        "至少一个未参与调优的异质案例回放",
-        "候选人隔离、事实边界、直答性与既有发布门回归",
-        "用户确认"
-      ]
+    "single_agent_answer_assembly": {
+      "version": "v001",
+      "variant": "execution_integrity_v002",
+      "path": "releases/execution_integrity_v002/material_ledger.md",
+      "status": "active_user_confirmed",
+      "snapshot_type": "full"
     }
-  },
-  "candidate_versions": {
-    "question_package": [
-      {
-        "version": "v001",
-        "path": "prompts/03a_question_package_v001.md",
-        "status": "active",
-        "purpose": "从原始逐字稿恢复题目形成期的场景、澄清、直接任务和时间边界，供学生分析与面试官提问逻辑沉淀共用。"
-      }
-    ],
-    "interviewer_logic_mining": [
-      {
-        "version": "v001",
-        "path": "prompts/07_interviewer_logic_mining_v001.md",
-        "status": "superseded_by_v002",
-        "purpose": "基础版面试官连续提问逻辑挖掘。"
-      },
-      {
-        "version": "v002",
-        "path": "prompts/07_interviewer_logic_mining_v002.md",
-        "status": "active",
-        "purpose": "题目包驱动的上下文提问意图还原，保留同句中的场景、主问和子问，并校验提问动机的时间顺序。"
-      }
-    ],
-    "qa_split": [
-      {
-        "version": "v001",
-        "path": "prompts/03_qa_split.md",
-        "status": "superseded_by_v002",
-        "purpose": "基础问答拆分。"
-      },
-      {
-        "version": "v002",
-        "path": "prompts/03_qa_split_v002.md",
-        "status": "active",
-        "change_log_path": "prompts/03_qa_split_v002_changes.md",
-        "purpose": "保留口语化的开场项目介绍题，并在诊断前运行项目介绍覆盖校验。"
-      }
-    ],
-    "dialogue_context": [
-      {
-        "version": "v001",
-        "path": "prompts/05a_dialogue_context_v001.md",
-        "status": "active",
-        "purpose": "从受限前序对话窗口提取候选人无关的中性话题关系、面试官转换和直接回答重点。"
-      }
-    ],
-    "interview_analysis": [
-      {
-        "version": "v009",
-        "path": "prompts/05_interview_analysis_v009.md",
-        "status": "awaiting_case_009_financial_ledger_replay",
-        "purpose": "商业化资金流口径、直接回答多子问和完整聊天报告格式"
-      },
-      {
-        "version": "v010",
-        "path": "prompts/05_interview_analysis_v010.md",
-        "status": "awaiting_case_009_answer_contract_replay",
-        "purpose": "先还原面试题的答题合同，分离叙事清晰度与事实准确性，并禁止学生侧暴露材料来源"
-      },
-      {
-        "version": "v011",
-        "path": "prompts/05_interview_analysis_v011.md",
-        "status": "awaiting_case_009_metric_comprehension_replay",
-        "purpose": "识别ROI阈值误答与eCPM单位效率、规模混淆等核心指标理解错误"
-      },
-      {
-        "version": "v012",
-        "path": "prompts/05_interview_analysis_v012.md",
-        "status": "awaiting_case_009_transcript_fidelity_replay",
-        "purpose": "学生可见的候选人原回答逐字稿保真，禁止第三人称概括和替候选人加工"
-      },
-      {
-        "version": "v013",
-        "path": "prompts/05_interview_analysis_v013.md",
-        "status": "superseded_by_v014",
-        "purpose": "识别岗位意向的录用风险，并基于逐字稿输出有证据、不过度推断的表达问题"
-      },
-      {
-        "version": "v014",
-        "path": "prompts/05_interview_analysis_v014.md",
-        "status": "superseded_by_v015",
-        "purpose": "先识别问题意图，保证动作取舍题和历史复盘题的诊断及参考回答不偏离原题"
-      },
-      {
-        "version": "v015",
-        "path": "prompts/05_interview_analysis_v015.md",
-        "status": "superseded_by_v016",
-        "purpose": "策略题按完整链路而非关键词覆盖诊断；建议回答禁止泄露诊断结论或使用防御性话术"
-      },
-      {
-        "version": "v016",
-        "path": "prompts/05_interview_analysis_v016.md",
-        "status": "superseded_by_v017",
-        "snapshot_type": "legacy_inheritance",
-        "purpose": "AI项目强制核验上线前模型效果验证、首轮Badcase迭代和回归，防止将灰度反馈当作首轮验证"
-      },
-      {
-        "version": "v017",
-        "path": "prompts/05_interview_analysis_v017.md",
-        "status": "superseded_by_v018",
-        "snapshot_type": "full",
-        "predecessor": "v016",
-        "change_log_path": "prompts/05_interview_analysis_v017_changes.md",
-        "purpose": "完整独立快照：保留现行有效规则，并新增连续追问、多子问、实时体验、模型链路、策略范围、商业因果链与GSB评估边界诊断"
-      },
-      {
-        "version": "v018",
-        "path": "prompts/05_interview_analysis_v018.md",
-        "status": "superseded_by_v020",
-        "snapshot_type": "full",
-        "predecessor": "v017",
-        "change_log_path": "prompts/05_interview_analysis_v018_changes.md",
-        "purpose": "项目介绍题按目标、问题定位、方案主线和结果验收；识别面试官重定界信号，同时避免把未展开个人职责误判为问题"
-      },
-      {
-        "version": "v019",
-        "path": "prompts/05_interview_analysis_v019.md",
-        "status": "awaiting_user_confirmation",
-        "snapshot_type": "full",
-        "predecessor": "v018",
-        "change_log_path": "prompts/05_interview_analysis_v019_changes.md",
-        "purpose": "题目范围先于候选人回答；参考回答独立生成；职责与独立性按决策闭环而非团队分工判断；追问按功能分类，并将通用迭代方法论固化为长期规则"
-      },
-      {
-        "version": "v020",
-        "path": "prompts/05_interview_analysis_v020.md",
-        "status": "superseded_by_v021",
-        "snapshot_type": "full",
-        "predecessor": "v019",
-        "change_log_path": "prompts/05_interview_analysis_v020_changes.md",
-        "purpose": "将诊断与现场参考回答解耦：分析节点仅生成答题合同和允许事实，独立回答节点生成现场话术，并由发布型Validator阻断元话术、答非所问和事实越界。"
-      },
-      {
-        "version": "v021",
-        "path": "prompts/05_interview_analysis_v021.md",
-        "status": "superseded_by_v023",
-        "snapshot_type": "full",
-        "predecessor": "v020",
-        "change_log_path": "prompts/05_interview_analysis_v021_changes.md",
-        "purpose": "将答题合同前移为候选人不可见的独立产物；新增项目发散题范围，并以脱敏答题卡、可追溯输入和盲审Validator阻断候选人旧答案或项目语境泄漏。"
-      },
-      {
-        "version": "v023",
-        "path": "prompts/05_interview_analysis_v023.md",
-        "status": "superseded_by_v025",
-        "snapshot_type": "full",
-        "predecessor": "v021",
-        "change_log_path": "prompts/05_interview_analysis_v023_changes.md",
-        "purpose": "通过开场项目介绍保留和听者重建卡，识别术语很多但产品机制无法重建的项目叙事问题。"
-      },
-      {
-        "version": "v024",
-        "path": "prompts/05_interview_analysis_v024.md",
-        "status": "superseded_by_v025",
-        "snapshot_type": "full",
-        "predecessor": "v023",
-        "change_log_path": "prompts/05_interview_analysis_v024_changes.md",
-        "purpose": "回答成品合同：区分观点、判断、可实施方案与复盘，防止将能力名词误判为完整方案。"
-      },
-      {
-        "version": "v025",
-        "path": "prompts/05_interview_analysis_v025.md",
-        "status": "superseded_by_v027",
-        "snapshot_type": "full",
-        "predecessor": "v024",
-        "change_log_path": "prompts/05_interview_analysis_v025_changes.md",
-        "purpose": "将答案空间与回答成品解耦：开放题评估选择质量，并禁止无教师锚点的参考回答伪造唯一业务场景。"
-      },
-      {
-        "version": "v026",
-        "path": "prompts/05_interview_analysis_v026.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "snapshot_type": "full",
-        "predecessor": "v025",
-        "change_log_path": "prompts/05_interview_analysis_v026_changes.md",
-        "purpose": "开放题以候选人无关的推理闭环为先验验收对象；通用能力题的参考答案与候选人项目叙事物理隔离，并进入语义回声发布门。"
-      },
-      {
-        "version": "v027",
-        "path": "prompts/05_interview_analysis_v027.md",
-        "status": "active",
-        "snapshot_type": "full",
-        "predecessor": "v026",
-        "change_log_path": "prompts/05_interview_analysis_v027_changes.md",
-        "purpose": "将有限前序对话抽取为中性追问语境卡，既保留真实题意，又阻断候选人原话进入答题卡和参考回答。"
-      },
-      {
-        "version": "v028",
-        "path": "prompts/05_interview_analysis_v028.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "snapshot_type": "full",
-        "predecessor": "v027",
-        "change_log_path": "prompts/05_interview_analysis_v028_changes.md",
-        "purpose": "将经覆盖审计确认的通用判断规则收敛进完整快照，并与私有纠正台账运行时隔离候选协同验证。"
-      }
-    ],
-    "answer_spec": [
-      {
-        "version": "v001",
-        "path": "prompts/05a_answer_spec_v001.md",
-        "status": "superseded_by_v002",
-        "purpose": "仅基于面试官侧问题和事实卡建立题目范围、答题合同与项目引用策略，生成候选人回答隔离的脱敏答题卡。"
-      },
-      {
-        "version": "v002",
-        "path": "prompts/05a_answer_spec_v002.md",
-        "status": "superseded_by_v025",
-        "purpose": "强制使用面试官侧投影生成答题卡，并在参考答案生成前阻断诊断、候选人或否定式纠错语言的语义污染。"
-      },
-      {
-        "version": "v003",
-        "path": "prompts/05a_answer_spec_v003.md",
-        "status": "superseded_by_v025",
-        "purpose": "在答题卡中记录回答成品、抽象层级和可执行方案闭环，且不依赖固定触发表达。"
-      },
-      {
-        "version": "v004",
-        "path": "prompts/05a_answer_spec_v004.md",
-        "status": "superseded_by_v027",
-        "purpose": "为每题独立记录答案空间、评估基础和开放题的选择质量合同，避免候选人回答反向收窄题目。"
-      },
-      {
-        "version": "v005",
-        "path": "prompts/05a_answer_spec_v005.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "predecessor": "v004",
-        "purpose": "开放题强制产出推理闭环图；通用能力题默认禁止项目引用，从题目本身定义可迁移判断标准。"
-      },
-      {
-        "version": "v006",
-        "path": "prompts/05a_answer_spec_v006.md",
-        "status": "active",
-        "predecessor": "v005",
-        "purpose": "在面试官题面之外仅接收经校验的中性追问语境，使答题合同同时覆盖字面任务和对话任务。"
-      },
-      {
-        "version": "v007",
-        "path": "prompts/05a_answer_spec_v007.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "predecessor": "v006",
-        "change_log_path": "prompts/05a_answer_spec_v007_changes.md",
-        "purpose": "将经审计的通用判断转换为题意和允许事实触发的答题原子，使参考回答可继承而不读取历史纠正或候选人材料。"
-      }
-    ],
-    "reference_answer": [
-      {
-        "version": "v001",
-        "path": "prompts/05b_reference_answer_v001.md",
-        "status": "superseded_by_v002",
-        "purpose": "从诊断层隔离生成候选人现场参考回答，并通过答题合同和允许事实约束。"
-      },
-      {
-        "version": "v002",
-        "path": "prompts/05b_reference_answer_v002.md",
-        "status": "superseded_by_v003",
-        "purpose": "只接收 allow-list 投影后的脱敏答题卡；按题目范围与项目引用策略生成不依赖候选人旧答案的现场回答。"
-      },
-      {
-        "version": "v003",
-        "path": "prompts/05b_reference_answer_v003.md",
-        "status": "superseded_by_v025",
-        "purpose": "以正向业务机制开始生成现场回答，并禁止回答题干未出现的旧方案、旧回答或诊断。"
-      },
-      {
-        "version": "v004",
-        "path": "prompts/05b_reference_answer_v004.md",
-        "status": "superseded_by_v025",
-        "purpose": "按答题卡定义的观点、判断、方案或复盘成品生成首次现场回答。"
-      },
-      {
-        "version": "v005",
-        "path": "prompts/05b_reference_answer_v005.md",
-        "status": "superseded_by_v027",
-        "purpose": "对开放题生成候选人隔离的选择质量框架，而非把任意场景写成唯一标准答案。"
-      },
-      {
-        "version": "v006",
-        "path": "prompts/05b_reference_answer_v006.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "predecessor": "v005",
-        "purpose": "只读取候选人无关的答题卡与推理闭环；通用开放题从零组织答案，禁止引入题干未授权的项目、行业或候选人表达。"
-      },
-      {
-        "version": "v007",
-        "path": "prompts/05b_reference_answer_v007.md",
-        "status": "active",
-        "predecessor": "v006",
-        "purpose": "只从 allow-list 的中性追问语境确定回答顺序，保证直接承接追问而不读取候选人材料。"
-      },
-      {
-        "version": "v008",
-        "path": "prompts/05b_reference_answer_v008.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "predecessor": "v007",
-        "change_log_path": "prompts/05b_reference_answer_v008_changes.md",
-        "purpose": "将候选答题卡 V7 接入保持隔离的参考回答节点，并按其已声明的答题原子作答。"
-      }
-    ],
-    "validator": [
-      {
-        "version": "v002",
-        "path": "prompts/06_validator_v002.md",
-        "status": "superseded_by_v003",
-        "purpose": "增加现场参考回答的直答性、脱离上下文、元话术泄漏与事实边界发布闸门。"
-      },
-      {
-        "version": "v003",
-        "path": "prompts/06_validator_v003.md",
-        "status": "superseded_by_v004",
-        "purpose": "将诊断质检与现场回答盲审拆为两次隔离调用，新增题目范围、来源隔离和输入哈希发布闸门。"
-      },
-      {
-        "version": "v004",
-        "path": "prompts/06_validator_v004.md",
-        "status": "superseded_by_v025",
-        "purpose": "新增答题卡纯度门、独立性门和候选人回声防火墙；任何一门失败均阻断学生报告。"
-      },
-      {
-        "version": "v005",
-        "path": "prompts/06_validator_v005.md",
-        "status": "superseded_by_v025",
-        "purpose": "对可实施方案型回答新增回答成品与可执行性盲审，不把合理技术名词视为完整方案。"
-      },
-      {
-        "version": "v006",
-        "path": "prompts/06_validator_v006.md",
-        "status": "superseded_by_v027",
-        "purpose": "增加答案空间盲审：开放题按选择质量验收，阻断候选人回声和伪唯一答案。"
-      },
-      {
-        "version": "v007",
-        "path": "prompts/06_validator_v007.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "predecessor": "v006",
-        "purpose": "新增开放题推理闭环门与候选人语义锚点回声门；将题干必要术语和候选人专属语境分开复核。"
-      },
-      {
-        "version": "v008",
-        "path": "prompts/06_validator_v008.md",
-        "status": "active",
-        "predecessor": "v007",
-        "purpose": "新增追问语境卡中性门、答题卡语境一致性门与参考回答语境连续性盲审门。"
-      },
-      {
-        "version": "v009",
-        "path": "prompts/06_validator_v009.md",
-        "status": "awaiting_target_and_heterogeneous_replay",
-        "predecessor": "v008",
-        "change_log_path": "prompts/06_validator_v009_changes.md",
-        "purpose": "只在答题合同已声明的情况下验收领域化原子，确保其传递到参考回答且不扩大为候选人锚定或无依据历史事实。"
-      }
-    ],
-    "activation_history": [
-      {
-        "version": "v013",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_009针对ROI/eCPM、答题合同、逐字稿保真、岗位意向和表达问题的定向回放已完成并通过质检"
-      },
-      {
-        "version": "v014",
-        "activated_by": "user_confirmation",
-        "activation_basis": "针对动作取舍题与历史产品复盘题的定向回放已完成；用户确认动作取舍不应被职责边界替代，历史复盘不应机械追加未来分析框架。"
-      },
-      {
-        "version": "v015",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_018定向回放确认：策略题需按完整链路识别结构缺失，建议回答不得泄露诊断结论或引入防御性话术。"
-      },
-      {
-        "version": "v016",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_021定向回放确认：AI项目需先核验上线前模型效果验证、首轮Badcase迭代和回归，灰度反馈不能替代首轮验证。"
-      },
-      {
-        "version": "v017",
-        "activated_by": "user_confirmation",
-        "activation_basis": "已完成完整独立快照迁移；case_026冻结输入证明结构等价，case_027异质逐字稿验证通过，用户确认启用。"
-      },
-      {
-        "version": "v018",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_027定向回放补齐项目介绍主线不清的漏判；case_026异质回放无回归，case_021项目介绍原子核验未出现职责误报；用户确认启用。"
-      },
-      {
-        "version": "v020",
-        "activated_by": "user_confirmation",
-        "activation_basis": "已完成诊断与现场回答分离、发布型Validator升级；case_028元话术反例被阻断，case_027职责边界正例与通用题正例通过；用户确认启用。"
-      },
-      {
-        "version": "v021",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_031定向回放已完成：项目方案题与项目发散题均通过脱敏答题卡、来源哈希和盲审检查，候选人旧答案复用表达被移除；用户确认启用。"
-      },
-      {
-        "version": "v022",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_032定向回放已完成：旧答题卡被纯度门拦截，旧参考回答被独立性门和候选人回声防火墙拦截；重写后的正向参考回答通过四道发布门，用户确认启用。"
-      },
-      {
-        "version": "v023",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_032 定向回放证明旧问答拆分遗漏网易礼物项目开场题；V2补题后通过覆盖和答题卡纯度检查，V23听者重建卡识别项目主线与AI系统边界不清；异质案例未出现覆盖误报，用户确认启用。"
-      },
-      {
-        "version": "v025",
-        "activated_by": "user_confirmation",
-        "activation_basis": "开放题定向回放确认：先判定答案空间，开放题按选择质量而非固定场景评估；候选人选择与系统示例不同不构成错误；无教师确认锚点时参考回答只给推理框架，避免候选人回声和伪唯一答案。"
-      },
-      {
-        "version": "v027",
-        "activated_by": "user_confirmation",
-        "activation_basis": "已回退 V28 未验证结构；按 case_037 回放确认需要保留中性追问语境、候选人隔离与更自然的提问意图还原，用户确认切换 V27 完整组件链路。"
-      },
-      {
-        "version": "question_package_v001_and_interviewer_logic_v002",
-        "activated_by": "user_confirmation",
-        "activation_basis": "case_035 云游戏主动 Case 与 case_002 AI 项目连续追问回放均通过：完整场景、主问、子问与题目形成期澄清被保留；时间顺序校验阻断后续回答倒灌；用户确认启用。"
-      }
-    ]
   }
 }

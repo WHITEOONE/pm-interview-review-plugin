@@ -5,6 +5,10 @@ description: 面向产品经理校招训练的课件证据化面试复盘与Prom
 
 # 产品经理面试复盘
 
+## 当前正式入口（优先于下文的历史命令示例）
+
+完整分析和回放必须先读 config/prompt_registry.json 的 active_release.workflow_path 指向的完整 Skill，按 active_release.entrypoint 执行。当前是 V27 单 Agent + execution_integrity_v002 八阶段流程。新面试保留本文件 1–4、5a 题库旁路、6–7 冻结以及 10 报告要求；分题、题目包、语境、答题合同、素材账、诊断、回答、复核以正式入口替代旧节点，禁止重复运行旧版。回放只使用冻结输入。未经 checked 不交付。课件建档不启动面试流程。
+
 ## 目标
 
 把“课件中的标准项目逻辑”和“学生在整场面试中实际讲出的项目逻辑”进行证据化比较，输出可复核的问题清单和整改建议。
@@ -15,7 +19,7 @@ description: 面向产品经理校招训练的课件证据化面试复盘与Prom
 
 ## 工作目录
 
-从当前工作区或最近的Git根目录确定项目根目录。项目内约定：
+插件资源根目录是本 SKILL.md 的所在目录，注册表、纠正规则、方向分类、scripts、references、prompts、releases 均从此只读加载，脚本命令使用对应绝对路径。当前工作目录是使用者的私有数据工作区，课件目录 config/courseware_catalog.json、cases 和 interviewer_bank 位于这里，禁止写进插件。优先执行正式入口的阶段与版本，文档中旧路径只作历史示例。
 
 ```text
 config/courseware_catalog.json   课件项目目录
@@ -25,6 +29,10 @@ interviewer_bank/                内部面试官提问链候选库与老师审�
 ```
 
 不要移动、重命名或修改用户的原始课件、逐字稿和录音。所有中间结果写入案例目录。
+
+当前运行时版本一律以 `config/prompt_registry.json` 的 `active_versions` 为准；不得因本文件或其他快照中的历史示例文件名而回退到旧 Prompt。每次完整分析和回放必须实际读取注册表中指定的分析、答题卡、参考回答、Validator及素材账文件，注册表路径优先于历史示例中的固定路径。正式发布版本是 `active_release` 记录的版本。
+
+当前使用单 Agent：素材账和质检由同一上下文执行；可以使用脱敏投影、来源和覆盖检查，但不得声称真正遗忘候选人信息或完成独立盲审。历史示例中要求独立调用或硬隔离之处，以本段单 Agent 约束为准。学生提示只呈现回答问题及改进方向，去重、评分、严重程度、版本和审核过程留在内部记录。
 
 ## 三种模式
 
@@ -42,6 +50,7 @@ interviewer_bank/                内部面试官提问链候选库与老师审�
    - 用户要求修改分析Prompt、比较版本或减少某类误报时使用。
    - 必须复用已有的 `05_analysis_input.json`，只重跑分析、质检和报告生成。
    - 除非用户明确要求刷新，不要重新检索课件或重建前置输入。
+
 
 ## 开始前检查
 
@@ -254,121 +263,9 @@ python skills/pm-interview-review/scripts/append_question_chains.py `
 
 输出 `06_analysis_result_<prompt_version>.json`。V21 及后续版本只包含诊断和每条 finding 的 `answer_spec_id`，不得在此节点生成 `answer_brief`、学生可见的“应该怎么回答”或任何会泄漏候选人旧答法的自然语言。
 
-### 8a. 追问语境、题目范围判定与脱敏答题卡（V27 及后续版本）
+### 8a–9. 正式执行
 
-当注册表指定 V27 或更高版本时，先恢复题目在对话中的中性位置，再生成答题卡。不得为了来源隔离而把连续追问误作孤立题面，也不得把候选人原回答带入参考回答链路。
-
-先运行：
-
-```powershell
-python skills/pm-interview-review/scripts/prepare_dialogue_context_input.py `
-  --qa-items cases/<case_id>/04_qa_items.json `
-  --transcript-evidence cases/<case_id>/transcript_evidence.json `
-  --output cases/<case_id>/05a_dialogue_context_input_v001.json
-```
-
-仅在受限的 `05a_dialogue_context_input_v001.json` 上调用 `prompts/05a_dialogue_context_v001.md`，生成 `05a_dialogue_context_cards_v001.json`。候选人前序轮次只能用于抽象面试官的追问关系，输出不得带有候选人原话、项目、案例、数字、观点或诊断。
-
-```powershell
-python skills/pm-interview-review/scripts/validate_dialogue_context_cards.py `
-  --context-input cases/<case_id>/05a_dialogue_context_input_v001.json `
-  --context-cards cases/<case_id>/05a_dialogue_context_cards_v001.json `
-  --output cases/<case_id>/05a_dialogue_context_validation_v001.json
-
-python skills/pm-interview-review/scripts/prepare_interviewer_only_questions.py `
-  --qa-items cases/<case_id>/04_qa_items.json `
-  --transcript-evidence cases/<case_id>/transcript_evidence.json `
-  --output cases/<case_id>/05a_interviewer_only_questions_v002.json
-```
-
-答题卡唯一可读输入为面试官题面投影、通过校验的中性语境卡和允许事实；使用 `prompts/05a_answer_spec_v006.md` 输出 `05a_answer_specs_v006.json`。它必须同时写清字面任务、对话任务和 `direct_answer_focus`。之后运行：
-
-```powershell
-python skills/pm-interview-review/scripts/validate_answer_spec_purity_v002.py `
-  --interviewer-only cases/<case_id>/05a_interviewer_only_questions_v002.json `
-  --dialogue-context-cards cases/<case_id>/05a_dialogue_context_cards_v001.json `
-  --dialogue-context-validation cases/<case_id>/05a_dialogue_context_validation_v001.json `
-  --answer-specs cases/<case_id>/05a_answer_specs_v006.json `
-  --output cases/<case_id>/05a_answer_spec_purity_v006.json
-```
-
-若任一门失败，只能从受限语境输入或面试官投影重建，不得用候选人原回答做局部修补。V27 参考回答输入必须通过 `prepare_reference_answer_input_v003.py` 创建，且只保留语境卡的 allow-list 字段。
-
-### 8a（历史兼容）. 题目范围判定与脱敏答题卡（V22 至 V26）
-
-在读取候选人回答、学生项目叙事和诊断之前，必须先运行 `prepare_interviewer_only_questions.py`，从 `04_qa_items.json` 与逐字稿证据生成 `05a_interviewer_only_questions_v002.json`。该文件只保留 `question_evidence_ids` 指向的面试官原题和追问；不得带入候选人说话轮次或通过“必要上下文”夹带候选人信息。
-
-读取：
-
-- `prompts/05a_answer_spec_v002.md`；
-- `references/answer-intent-and-scope.md`；
-- `02_course_selection.json`、各 `03_standard_project_<project_id>.json`；
-- `05a_interviewer_only_questions_v002.json`。
-
-输出 `05a_answer_specs_v002.json`。每题先判定为项目事实题、项目发散题、通用能力题、决策设计题、职责题、职业题或混合题，再给出脱敏的答题合同、项目引用策略、允许事实和允许推理。候选人原回答、学生项目叙事、诊断、严重程度、老师纠正和历史坏答案不得进入该节点。
-
-答题卡生成后，必须先运行 `validate_answer_spec_purity.py`。若答题卡含候选人、诊断、纠错或“而非/不要/不能”等针对未被题干提出方案的修复式语言，丢弃并在只含面试官投影的独立上下文中重建；不得在读完候选人回答后修补。
-
-### 8b. 独立生成现场参考回答（V22 及后续版本）
-
-读取：
-
-- `prompts/05b_reference_answer_v003.md` 或注册表指定版本；
-- `05a_answer_specs_v002.json`；
-- `06_analysis_result_<prompt_version>.json` 中每条 finding 的 `finding_id` 与 `answer_spec_id`；
-- `references/reference-answer-contract.md`。
-
-先运行：
-
-```powershell
-python skills/pm-interview-review/scripts/prepare_interviewer_only_questions.py `
-  --qa-items cases/<case_id>/04_qa_items.json `
-  --transcript-evidence cases/<case_id>/transcript_evidence.json `
-  --output cases/<case_id>/05a_interviewer_only_questions_v002.json
-
-python skills/pm-interview-review/scripts/validate_answer_spec_purity.py `
-  --interviewer-only cases/<case_id>/05a_interviewer_only_questions_v002.json `
-  --answer-specs cases/<case_id>/05a_answer_specs_v002.json `
-  --output cases/<case_id>/05a_answer_spec_purity_v002.json
-
-python skills/pm-interview-review/scripts/prepare_reference_answer_input.py `
-  --answer-specs cases/<case_id>/05a_answer_specs_v002.json `
-  --analysis-result cases/<case_id>/06_analysis_result_v021.json `
-  --answer-spec-purity cases/<case_id>/05a_answer_spec_purity_v002.json `
-  --require-answer-spec-purity `
-  --input-version v002 `
-  --output cases/<case_id>/06a_reference_answer_input_v002.json
-```
-
-现场回答节点唯一读取 `06a_reference_answer_input_v002.json`；不得读取候选人原回答、诊断、严重程度、老师批评或历史坏答案。输出 `06b_reference_answers_v003.json`，并记录 `reference_answer_input_id` 和输入 SHA-256。第一句必须以正向的业务机制、决策或事实澄清开始，不能否定题干未出现的旧方案。
-
-### 9. 独立质检与重写回路
-
-V22 按注册表指定的 Validator 分四道门检查：
-
-V27 及后续版本在原有门之前增加**追问语境卡门**：先验证语境卡来源窗口、中性性和候选人短语隔离；随后验证答题卡中的语境字段与已批准卡完全一致。候选人诊断需要检查回答是否承接题面和当前追问重点；参考回答盲审需要检查它是否按 `direct_answer_focus` 的顺序首次直答。这个门只传递中性话题关系，不能把候选人原话回传到参考回答生成器。
-
-1. **答题卡纯度门**：`05a_answer_spec_purity_v002.json` 必须通过，才能调用现场回答生成器。
-2. **诊断质检**：读取 `05_analysis_input.json`、`05a_answer_specs_v002.json`、`06_analysis_result_v021.json` 和事实资料；不得读取现场参考回答。输出 `07a_diagnostic_validation_v004.json`。
-3. **现场回答盲审**：只读取 `06a_reference_answer_input_v002.json`、`06b_reference_answers_v003.json` 和参考回答合同；不得读取 `05_analysis_input.json`、逐字稿、候选人原回答或诊断。先运行 `validate_reference_answer_independence.py`，再由独立调用输出 `07b_reference_answer_blind_validation_v004.json`。
-4. **候选人回声防火墙**：生成后运行 `detect_candidate_answer_echo.py`。该脚本可以比对候选人回答和最终答案，但只返回通用重写指令，绝不把候选人原话传回参考回答节点。
-
-四道门再合并为 `07_validation_v022.json`。任意一门失败均为 `rewrite_required`。除原有事实检查外，盲审必须检查：
-
-- 证据引用是否存在；
-- 结论是否超出证据；
-- 是否把遗漏误判为冲突；
-- 是否把课件未覆盖内容当作标准答案；
-- 是否忽略课件内部歧义或转写不确定；
-- P0是否有充分依据。
-- 商业化题是否把平台收入、创作者/用户分润、项目成本和资金池混为一谈；ROI与eCPM口径是否一致；参考回答是否先直接回应收入主体、公式或数据。
-- 多子问是否已按面试官顺序逐项直接回答；是否把事实错误误判为叙事不清；学生可见内容是否泄露课件或材料来源。
-- 岗位意向题是否先按目标公司和岗位判断录用风险；表达问题是否有原话依据，且没有把口头语、ASR或无音频的语音推测误判为磕巴。
-- 参考回答是否逐项直答、遮住诊断后仍能作为第一次回答成立、没有泄露答题行为/老师诊断/材料来源，且事实和未来设计边界正确。
-- 通用题是否错误带入题干外项目术语？项目发散题是否被项目现成答案或候选人旧观点替代？
-- 参考回答产物的输入 ID 与 SHA-256 是否匹配脱敏输入？
-
-任一参考回答的直答性、脱离上下文、范围与来源隔离或事实边界检查失败时，状态必须是 `rewrite_required`；只将重写指令与对应脱敏答题卡回传给 8b 节点，重写并再次盲审。只有通过的答案可以进入学生报告。证据或事实无法判断时才标记老师复核，不要静默删除。
+严格按 active_release.workflow_path 完成 context 至 review。只采用通过检查的原样回答。
 
 ### 10. 生成报告
 

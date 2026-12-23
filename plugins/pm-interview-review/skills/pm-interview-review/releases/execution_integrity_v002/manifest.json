@@ -1,0 +1,18 @@
+{
+  "status": "active_user_confirmed",
+  "architecture": "single_agent",
+  "base_release": "v027_evidence_balance_v002",
+  "entrypoint": "pipeline.py",
+  "overrides": {
+    "qa_split": "03_qa_split_v003.md",
+    "question_package": "03a_question_package_v002.md",
+    "dialogue_context": "05a_dialogue_context_v003.md",
+    "single_agent_answer_assembly": "material_ledger.md",
+    "validator": "validator.md"
+  },
+  "runtime": "workspace active_versions + staged pipeline; bank branch only on new interviews",
+  "validation": "same_context_and_deterministic_checks",
+  "base_candidate": "execution_integrity_v001",
+  "release_id": "v027_execution_integrity_v002",
+  "source_candidate": "execution_integrity_v002"
+}
